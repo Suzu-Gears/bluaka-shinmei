@@ -1,6 +1,6 @@
-# ブルアカ 神名文字の記録
+# ブルアカ 神名文字カウンター
 
-Blue Archive の神名文字を、交換・育成の予定といっしょに記録する PWA です。
+Blue Archive の神名文字の所持数を生徒ごとに記録する PWA です。神秘解放に必要な数の計算やショップの購入計画もできます。
 
 個人が作った非公式のツールで、Blue Archive の開発・運営会社とは関係ありません。
 
@@ -113,6 +113,7 @@ python3 tools/build-fonts.py
 ### アイコン
 
 [`tools/icon.html`](tools/icon.html) がアプリのアイコンの元の絵です。大きさごとの撮り方は、ファイルの先頭に書いています。
+[`tools/og-image.html`](tools/og-image.html) は、リンクを貼ったときに出る画像 (`public/og-image.png`) の元です。
 画面の中のアイコン (`src/assets/` の SVG) は、ゲームの絵に寄せて図形で描き起こしたものです。
 
 ## デプロイ (Cloudflare Pages)
@@ -130,6 +131,6 @@ python3 tools/build-fonts.py
 コードは [MIT License](LICENSE) です。次のものは含みません。
 
 - 書体: 上の「書体」のとおり、それぞれのライセンスに従います
-- Blue Archive の名称と、ゲームの絵に寄せて描いたアイコン (`src/assets/`・`public/icons/`・`public/favicon.png`): ゲームの権利は、その権利者にあります
+- Blue Archive の名称と、ゲームの絵に寄せて描いたアイコン (`src/assets/`・`public/icons/`・`public/favicon.png`・`public/og-image.png`): ゲームの権利は、その権利者にあります
 
 使っているライブラリのライセンス文は [`public/licenses.txt`](public/licenses.txt) にまとめています。

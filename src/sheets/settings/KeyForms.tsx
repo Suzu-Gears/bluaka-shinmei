@@ -191,7 +191,7 @@ function offerToPasswordManager(password: string) {
   ).PasswordCredential;
   if (!Credential || !navigator.credentials?.store) return;
   navigator.credentials
-    .store(new Credential({ id: CREDENTIAL_NAME, password, name: 'ブルアカ 神名文字の記録' }))
+    .store(new Credential({ id: CREDENTIAL_NAME, password, name: 'ブルアカ 神名文字カウンター' }))
     .catch(() => {});
 }
 
