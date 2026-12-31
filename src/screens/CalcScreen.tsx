@@ -55,9 +55,17 @@ export default function CalcScreen() {
           help={<HelpButton title="カケラで買った数" text={calcText.boughtHelp} />}
         />
         <div className="panel calc-inputs">
-          <div className="calc-field">
+          <div className="calc-row calc-held">
             <span>神名文字の所持数</span>
-            <Stepper label="神名文字の所持数" value={held} min={0} max={heldMax(ex6)} onChange={setHeld} />
+            {/* 上限は表の都合で決めた数なので、MIN / MAX は出さない */}
+            <Stepper
+              label="神名文字の所持数"
+              value={held}
+              min={0}
+              max={heldMax(ex6)}
+              ends={false}
+              onChange={setHeld}
+            />
           </div>
           <div className="calc-field">
             <div className="calc-label">
@@ -82,21 +90,23 @@ export default function CalcScreen() {
                     onChange={(v) => setBought(boughtFromPrice(Number(v), left))}
                   />
                 </div>
-                <div className="calc-row">
-                  <span>購入可能数</span>
-                  {left === null ? (
+                {left === null ? (
+                  <div className="calc-row">
+                    <span>購入可能数</span>
                     <span className="calc-nolimit">上限なし</span>
-                  ) : (
+                  </div>
+                ) : (
+                  <div className="calc-left">
+                    <span>購入可能数</span>
                     <Stepper
                       label="購入可能数"
                       value={left}
                       min={1}
                       max={PRICE_SPAN}
-                      ends={false}
                       onChange={(v) => setBought(boughtFromPrice(price, v))}
                     />
-                  )}
-                </div>
+                  </div>
+                )}
               </>
             )}
           </div>

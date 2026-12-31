@@ -675,14 +675,19 @@
     gap: 14px;
   }
 
-  .calc-field {
+  .calc-field,
+  .calc-left {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
+  }
+
+  .calc-inputs {
     font-size: var(--fs-sm);
   }
 
-  .calc-field > .step {
+  .calc-field > .step,
+  .calc-left > .step {
     max-width: 480px;
   }
 
@@ -727,6 +732,18 @@
     padding-inline: 0 4px;
   }
 
+  /* 幅の狭い画面 (SE など) では、名前の下に置いて − ＋ を押しやすくする */
+  @media (max-width: 359px) {
+    .calc-held {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .calc-held > span {
+      flex-basis: 100%;
+    }
+  }
+
   /* 広い画面では、名前を左端、入力を右端に置いた行にする。右端は下の表とそろう */
   @media (min-width: 720px) {
     .calc-inputs {
@@ -738,19 +755,20 @@
       gap: 0;
     }
 
-    .calc-field:first-child {
+    .calc-left {
       grid-template-columns: minmax(0, 1fr) 400px;
       align-items: center;
     }
 
-    .calc-field:first-child,
+    .calc-left,
     .calc-label,
     .calc-row {
       min-height: 60px;
     }
 
-    .calc-field + .calc-field,
-    .calc-row {
+    .calc-field,
+    .calc-left,
+    .calc-row:not(.calc-held) {
       border-top: 1px solid var(--line);
     }
 
@@ -765,8 +783,8 @@
       margin-bottom: 12px;
     }
 
-    .calc-field .step,
-    .calc-field .seg {
+    .calc-inputs .step,
+    .calc-inputs .seg {
       padding-inline: 0;
     }
 
