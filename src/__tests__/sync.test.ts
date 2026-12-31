@@ -3,10 +3,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const A = 'a'.repeat(16);
 const B = 'b'.repeat(16);
-/** 合言葉を再発行すると、これになる */
+/** 同期コードを再発行すると、これになる */
 const C = 'c'.repeat(16);
 
-/** 合言葉ごとの文書。無い合言葉は 401 */
+/** 同期コードごとの文書。無い同期コードは 401 */
 let rows: Map<string, { rev: number; doc: string }>;
 /** 届いた要求。「GET a」「POST/rotate a」の形 */
 let log: string[];
@@ -26,7 +26,7 @@ async function device() {
   return { store, sync: syncEngine, storage };
 }
 
-/** 記録が 1 つあり、合言葉 A で同期済みの端末 */
+/** 記録が 1 つあり、同期コード A で同期済みの端末 */
 async function synced() {
   const d = await device();
   d.store.setHardGrade('ユウカ', '星3');
@@ -97,7 +97,7 @@ describe('同期', () => {
   });
 });
 
-describe('通信中に合言葉を変えたとき', () => {
+describe('通信中に同期コードを変えたとき', () => {
   it('同期をやめたら、後から届いた記録を取り込まない', async () => {
     await synced();
     const two = await device();
@@ -125,7 +125,7 @@ describe('通信中に合言葉を変えたとき', () => {
     expect(d.sync.getSyncStatus().phase).toBe('off');
   });
 
-  it('別の合言葉で参加したら、その合言葉で同期する', async () => {
+  it('別の同期コードで参加したら、その同期コードで同期する', async () => {
     const d = await synced();
     const g = gate();
     hold = (call) => (call.endsWith(' a') ? g.wait : undefined);
@@ -135,15 +135,15 @@ describe('通信中に合言葉を変えたとき', () => {
     await old;
     expect(d.sync.getSyncStatus()).toMatchObject({ phase: 'idle', key: B });
     expect(rows.get(B)!.doc).toContain('ユウカ');
-    // 古い合言葉では、始めていた取得のほかに何も送らない
+    // 古い同期コードでは、始めていた取得のほかに何も送らない
     expect(log.filter((c) => c.endsWith(' a'))).toEqual(['GET a']);
 
-    // 使えない合言葉なら、使えないと分かる
+    // 使えない同期コードなら、使えないと分かる
     await d.sync.joinWithKey('d'.repeat(16));
     expect(d.sync.getSyncStatus().phase).toBe('unauthorized');
   });
 
-  it('再発行の最中に古い合言葉が 401 になっても、新しい合言葉で同期が続く', async () => {
+  it('再発行の最中に古い同期コードが 401 になっても、新しい同期コードで同期が続く', async () => {
     const d = await synced();
     const g = gate();
     hold = (call) => (call === 'GET a' ? g.wait : undefined);
@@ -157,7 +157,7 @@ describe('通信中に合言葉を変えたとき', () => {
     expect(rows.get(C)!.doc).toContain('星4');
   });
 
-  it('再発行の返事を待つ間は、古い合言葉で同期しない', async () => {
+  it('再発行の返事を待つ間は、古い同期コードで同期しない', async () => {
     const d = await synced();
     const g = gate();
     hold = (call) => (call.includes('/rotate') ? g.wait : undefined);
@@ -177,11 +177,11 @@ describe('通信中に合言葉を変えたとき', () => {
     const rotating = d.sync.rotateSyncKey();
     d.sync.stopSync();
     g.open();
-    await expect(rotating).rejects.toThrow('新しい合言葉は適用されていません');
+    await expect(rotating).rejects.toThrow('新しい同期コードは適用されていません');
     expect(d.sync.getSyncStatus()).toMatchObject({ phase: 'off', key: '' });
   });
 
-  it('再発行できなかったら、元の合言葉で同期を続ける', async () => {
+  it('再発行できなかったら、元の同期コードで同期を続ける', async () => {
     const d = await synced();
     hold = (call) => (call.includes('/rotate') ? Promise.reject(new Error('通信できない')) : undefined);
     await expect(d.sync.rotateSyncKey()).rejects.toThrow('接続できませんでした');

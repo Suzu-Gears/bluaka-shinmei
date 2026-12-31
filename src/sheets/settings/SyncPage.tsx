@@ -9,6 +9,7 @@ import TextInput from '../../ui/TextInput';
 import { keepFocus } from '../../ui/focus';
 import { notify } from '../../ui/notify';
 import { JoinForm, KeyPanel } from './KeyForms';
+import Phrases from '../../ui/Phrases';
 import SettingRow from './SettingRow';
 import { RunTask } from './useTask';
 import { syncText } from '../../text';
@@ -33,15 +34,15 @@ interface Props {
   onShowKey: (shown: boolean) => void;
 }
 
-/** 端末間の同期: 始める前は合言葉の発行と入力、始めた後は状態と合言葉、めったに使わない操作 */
+/** 端末間の同期: 始める前は同期コードの発行と入力、始めた後は状態と同期コード、めったに使わない操作 */
 export default function SyncPage({ engine, status, busy, run, keyShown, onShowKey }: Props) {
   if (status.key === '') {
     return (
       <div className="list">
         <StartRow engine={engine} busy={busy} run={run} onStart={() => onShowKey(true)} />
         <SettingRow
-          title="ほかの端末の合言葉を使う"
-          help={<HelpButton title="ほかの端末の合言葉を使う" text={syncText.joinHelp} />}
+          title={<>ほかの端末の<wbr />同期コードを使う</>}
+          help={<HelpButton title="ほかの端末の同期コードを使う" text={syncText.joinHelp} />}
           stacked
         >
           <JoinForm engine={engine} busy={busy} run={run} />
@@ -55,7 +56,7 @@ export default function SyncPage({ engine, status, busy, run, keyShown, onShowKe
   const rotate = () =>
     void run(async () => {
       await engine.rotateSyncKey();
-      // 新しい合言葉を控えてもらう
+      // 新しい同期コードを控えてもらう
       onShowKey(true);
       notify(syncText.rotated);
     });
@@ -67,7 +68,7 @@ export default function SyncPage({ engine, status, busy, run, keyShown, onShowKe
 
   return (
     <div className="list">
-      <SettingRow icon={phase.icon} title={phase.text} sub={statusNote(status)} bad={phase.bad}>
+      <SettingRow icon={phase.icon} title={<Phrases text={phase.text} />} sub={statusNote(status)} bad={phase.bad}>
         <button
           className="btn btn-do"
           disabled={busy || status.phase === 'syncing'}
@@ -78,7 +79,7 @@ export default function SyncPage({ engine, status, busy, run, keyShown, onShowKe
       </SettingRow>
       {revoked && (
         <SettingRow
-          title="新しい合言葉を入力する"
+          title="新しい同期コードを入力する"
           sub={syncText.revokedInput}
           stacked
         >
@@ -86,18 +87,18 @@ export default function SyncPage({ engine, status, busy, run, keyShown, onShowKe
         </SettingRow>
       )}
       <SettingRow
-        title={revoked ? '今の合言葉' : '合言葉'}
+        title={revoked ? '今の同期コード' : '同期コード'}
         sub={revoked ? syncText.revokedKey : syncText.key}
         help={<SyncHelp />}
         stacked
       >
-        {/* 合言葉を再発行したら、新しいものをまた保存できるよう初めの状態に戻す */}
+        {/* 同期コードを再発行したら、新しいものをまた保存できるよう初めの状態に戻す */}
         <KeyPanel key={status.key} syncKey={status.key} shown={keyShown} onShow={onShowKey} />
       </SettingRow>
       <SettingRow
-        title={<>合言葉を<wbr />再発行する</>}
+        title={<>同期コードの<wbr />再発行</>}
         sub={syncText.rotate}
-        help={<HelpButton title="合言葉を再発行する" text={syncText.rotateHelp} />}
+        help={<HelpButton title="同期コードの再発行" text={syncText.rotateHelp} />}
       >
         <ConfirmButton className="btn btn-act" disabled={busy} confirm="もう一度" onConfirm={rotate}>
           再発行
@@ -105,13 +106,13 @@ export default function SyncPage({ engine, status, busy, run, keyShown, onShowKe
       </SettingRow>
       <SettingRow
         title="同期をやめる"
-        // 合言葉がこの端末から消えるので、控えたかを確かめてもらう
+        // 同期コードがこの端末から消えるので、控えたかを確かめてもらう
         sub={syncText.stop}
         help={<HelpButton title="同期をやめる" text={syncText.stopHelp} />}
       >
         <ConfirmButton
           className="btn btn-act btn-danger"
-          // 再発行の返事を待つ間にやめると、新しい合言葉を受け取れない
+          // 再発行の返事を待つ間にやめると、新しい同期コードを受け取れない
           disabled={busy}
           confirm="もう一度"
           onConfirm={stop}
@@ -126,7 +127,7 @@ export default function SyncPage({ engine, status, busy, run, keyShown, onShowKe
 /** 状態の下に添える文。失敗したときは理由、そうでなければ最後に同期した日時 */
 function statusNote({ phase, error, lastSyncAt }: SyncStatus): string | undefined {
   if (phase === 'offline') return syncText.offline;
-  // 使えなくなったときの説明は、下の「新しい合言葉を入力する」に書く
+  // 使えなくなったときの説明は、下の「新しい同期コードを入力する」に書く
   if (phase === 'unauthorized') return undefined;
   if (error && phase !== 'idle') return error;
   return lastSyncAt > 0 ? formatDateTime(lastSyncAt) : undefined;
@@ -143,7 +144,7 @@ interface StartProps {
   onStart: () => void;
 }
 
-/** 合言葉を発行して同期を始める。サーバーが招待制なら、断られたときに招待コードの欄を出す */
+/** 同期コードを発行して同期を始める。サーバーが招待制なら、断られたときに招待コードの欄を出す */
 function StartRow({ engine, busy, run, onStart }: StartProps) {
   const [invite, setInvite] = useState('');
   const [needInvite, setNeedInvite] = useState(false);
@@ -169,7 +170,7 @@ function StartRow({ engine, busy, run, onStart }: StartProps) {
         </label>
       )}
       <button className="btn btn-do btn-block" disabled={busy} onClick={start}>
-        合言葉を発行する
+        同期コードを発行する
       </button>
     </SettingRow>
   );

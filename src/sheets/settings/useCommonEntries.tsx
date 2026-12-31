@@ -11,7 +11,7 @@ import { useTask } from './useTask';
 interface CommonEntries {
   sync: SettingsEntry;
   update: SettingsEntry;
-  /** 合言葉を隠す。開き直したときに、見えたままにならないように */
+  /** 同期コードを隠す。開き直したときに、見えたままにならないように */
   hideKey: () => void;
 }
 

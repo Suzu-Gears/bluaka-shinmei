@@ -1,10 +1,10 @@
 /**
  * 同期 API のサーバー処理 (Cloudflare Pages Functions + D1)。
  *
- * 認証は「合言葉」(サーバーが発行する 16 文字 = 80bit のランダム文字列) だけで行う。
- *   - Authorization: Bearer <合言葉> で送る (URL には載せない)
- *   - D1 には合言葉そのものではなく SHA-256 のハッシュだけを保存する
- *   - 間違った合言葉が続いた IP は一定時間ブロックし、発行の回数にも上限を設ける
+ * 認証は「同期コード」(サーバーが発行する 16 文字 = 80bit のランダム文字列) だけで行う。
+ *   - Authorization: Bearer <同期コード> で送る (URL には載せない)
+ *   - D1 には同期コードそのものではなく SHA-256 のハッシュだけを保存する
+ *   - 間違った同期コードが続いた IP は一定時間ブロックし、発行の回数にも上限を設ける
  *   - 環境変数 SYNC_INVITE を設定すると、発行にその招待コードが必要になる
  *
  * テーブルは最初のリクエストで自動的に作る (手動で SQL を流す必要はない)。
@@ -24,7 +24,7 @@ const CREATE_LIMITS = [
   { kind: 'create', count: 10, windowMs: 60 * 60 * 1000 },
   { kind: 'create-day', count: 20, windowMs: 24 * 60 * 60 * 1000 },
 ];
-/** 間違った合言葉: 1 つの IP から 10 分に 20 回まで */
+/** 間違った同期コード: 1 つの IP から 10 分に 20 回まで */
 const FAIL_LIMIT = { count: 20, windowMs: 10 * 60 * 1000 };
 
 // Crockford Base32 から紛らわしい i/l/o と u を除いたもの
@@ -82,7 +82,7 @@ export function generateKey(): string {
   return key;
 }
 
-/** 入力された合言葉を正規化する (ハイフン・空白・大文字小文字・o/i/l の打ち間違いを許す) */
+/** 入力された同期コードを正規化する (ハイフン・空白・大文字小文字・o/i/l の打ち間違いを許す) */
 function normalizeKey(raw: string): string | null {
   const key = raw
     .toLowerCase()
@@ -94,7 +94,7 @@ function normalizeKey(raw: string): string | null {
   return key;
 }
 
-/** 前に付ける文字は変えない。変えると、発行済みの合言葉がどれも使えなくなる (ソルバーと 1 つだったころの合言葉も同じ形) */
+/** 前に付ける文字は変えない。変えると、発行済みの同期コードがどれも使えなくなる (ソルバーと 1 つだったころの同期コードも同じ形) */
 export function keyHash(key: string): Promise<string> {
   return sha256Hex(`bluaka-event-solver:${key}`);
 }
@@ -130,7 +130,7 @@ async function allow(
   return !(await isBlocked(db, bucket, limit)) && (await hit(db, bucket, limit));
 }
 
-/** 合言葉を発行してよいか。よければ 1 回と数える */
+/** 同期コードを発行してよいか。よければ 1 回と数える */
 export async function allowCreate(request: Request, db: D1Database): Promise<boolean> {
   for (const limit of CREATE_LIMITS) {
     if (!(await allow(db, await ipBucket(request, limit.kind), limit))) return false;
@@ -170,7 +170,7 @@ async function isBlocked(
   return !!row && row.reset_at >= Date.now() && row.count >= limit.count;
 }
 
-/** Authorization ヘッダーの合言葉を確かめ、文書の行のハッシュを返す */
+/** Authorization ヘッダーの同期コードを確かめ、文書の行のハッシュを返す */
 export async function authorize(
   request: Request,
   db: D1Database,
