@@ -1,0 +1,891 @@
+/* 画面ごとの見た目 (ショップ・Hard・計算)。色・白い面・タブなどの部品はほかのファイルにある */
+@layer screens {
+  .rec-title {
+    padding-left: 8px;
+    font-size: var(--fs-lg);
+  }
+
+  .rec-shop,
+  .rec-hard {
+    gap: 12px;
+  }
+
+  /* 中身を端まで並べる白い面。広い画面でも列に分けず、1 人 1 行にする */
+  .rec-list {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* 行の境目の線。いちばん上の線は白い面の外に出して隠す */
+  .rec-list > li {
+    margin-top: -1px;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ── ショップ ── */
+  .rec-pick {
+    display: grid;
+    gap: 4px;
+  }
+
+  .rec-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    padding: 4px 4px 0;
+  }
+
+  /* 品物の行は 2 段: 名前と段階 / 交換数と所持数 */
+  .rec-row {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-content: center;
+    align-items: center;
+    gap: 4px 10px;
+    padding: 8px 10px;
+  }
+
+  .rec-row > .check {
+    grid-row: span 2;
+  }
+
+  .rec-row > .check:disabled {
+    opacity: 0.4;
+  }
+
+  .rec-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  /* 「固有2にできます」が出たり消えたりしても、下の − と ＋ が動かないように、高さを決めておく */
+  .rec-line.rec-who {
+    height: 32px;
+  }
+
+  .rec-title-box {
+    display: grid;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .rec-name {
+    min-width: 0;
+    font-size: var(--fs-sm);
+    line-height: 1.25;
+  }
+
+  .rec-title-box > * {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .rec-next {
+    color: var(--on-panel-ink);
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .rec-count {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* 面は 36px、押せる範囲は 44px */
+  .rec-count .cell {
+    --h: 36px;
+    --gap-t: 4px;
+    --gap-b: 4px;
+
+    flex: none;
+    width: 34px;
+    margin: 0;
+  }
+
+  .rec-count .cell.wide {
+    width: 42px;
+  }
+
+  /* 面の幅は狭くても、押せる範囲は 44px にする (左右の字に重ねる) */
+  .rec-count .cell::before,
+  .rec-held > button::after {
+    content: '';
+    position: absolute;
+    inset: 0 -5px;
+    z-index: -1;
+  }
+
+  .rec-held > .step-minus::after {
+    inset: 0 0 0 -8px;
+  }
+
+  .rec-held > .step-plus::after {
+    inset: 0 -8px 0 0;
+  }
+
+  /* 0 も、入れた数と同じ見た目にする */
+  .rec-count .cell:not(:focus-within) {
+    --face: var(--cell);
+  }
+
+  .rec-count .cell:not(:focus-within) .num-input::placeholder {
+    color: var(--ink);
+  }
+
+  /* 所持数。− と ＋ は同じ幅にし、右端にそろえる */
+  .rec-held {
+    flex: none;
+    width: 170px;
+    margin-left: auto;
+    padding: 0 0 0 4px;
+  }
+
+  .rec-held > button {
+    flex: none;
+    width: 39px;
+  }
+
+  .rec-held > .step-value {
+    flex: 1;
+  }
+
+  .rec-held .step-value button {
+    width: 100%;
+    height: 100%;
+    color: inherit;
+    font-size: var(--fs-sm);
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .rec-held .step-value small {
+    font-size: 13px;
+    opacity: 0.9;
+  }
+
+  /* 見た目は 32px、押せる範囲は 44px */
+  .grade-btn {
+    --h: 32px;
+
+    flex: none;
+    min-width: 74px;
+    padding: 0 12px;
+    font-size: var(--fs-body);
+    white-space: nowrap;
+  }
+
+  .grade-btn::after {
+    content: '';
+    position: absolute;
+    inset: -8px 0 -4px;
+  }
+
+  .grade-btn:has(.stars) {
+    padding-inline: 6px;
+  }
+
+  /* ── 星・固有 ── ★を並べる。ゲームと同じく幅の 4 分の 1 ずつ重ね、右の★を上にする */
+  .stars {
+    --star: 17px;
+
+    display: inline-flex;
+    vertical-align: -0.2em;
+  }
+
+  .stars > img {
+    width: calc(var(--star) * 1.02);
+    height: var(--star);
+  }
+
+  .stars > img + img {
+    margin-left: calc(var(--star) * -0.243);
+  }
+
+  /* 数の後ろの★は少し離す (「200個で★★★」) */
+  .hard-num > .stars {
+    margin-left: 3px;
+  }
+
+  /* ★ 1 つの中に数を書く */
+  .stars.inside {
+    --star: 23px;
+
+    position: relative;
+    vertical-align: -0.42em;
+    color: #5a2a08;
+  }
+
+  .hard-cell-state .stars.inside {
+    --star: 20px;
+
+    margin-left: 1px;
+    vertical-align: -0.38em;
+  }
+
+  .hard-cell-state .stars.inside > span {
+    font-size: 11px;
+  }
+
+  .stars.inside.blue {
+    color: #1f3f7a;
+  }
+
+  .stars.inside > span {
+    position: absolute;
+    inset: 1px 1px 0 0;
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    -webkit-text-stroke: 2px rgb(255 255 255 / 85%);
+    paint-order: stroke;
+  }
+
+  /* 完凸の生徒。行のどこを押しても段階を選び直せる */
+  .rec-max {
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    height: 100%;
+    min-height: 48px;
+    /* 名前を、ほかの行の名前とそろえる */
+    padding: 6px 10px 6px 52px;
+    color: var(--muted);
+    text-align: left;
+  }
+
+  .rec-max .tag {
+    --face: var(--tag);
+  }
+
+  :is(.rec-max, .hard-who):active {
+    background: var(--surface-3);
+  }
+
+  :is(.rec-max, .hard-who):focus-visible {
+    outline-offset: -4px;
+  }
+
+  /* iPhone の幅 (375px) より狭い画面では、下の段を行の左端から使う */
+  @media (max-width: 374px) {
+    .rec-row > .check {
+      grid-row: auto;
+    }
+
+    .rec-nums {
+      grid-column: 1 / -1;
+    }
+
+    .rec-line.rec-who {
+      height: 36px;
+    }
+  }
+
+  @media (max-width: 359px) {
+    .rec-filter {
+      column-gap: 12px;
+      padding-inline: 2px;
+    }
+
+    /* 「カリン（バニーガール）」が切れない大きさにする */
+    :is(.rec-title-box, .rec-max) .rec-name {
+      font-size: var(--fs-body);
+    }
+
+    .grade-btn {
+      min-width: 68px;
+      padding-inline: 8px;
+    }
+  }
+
+  /* 広い画面では 2 段の中身を 1 行に並べる。どの行も同じ位置にそろえる */
+  @media (min-width: 1000px) {
+    .rec-row {
+      --cols: 104px 190px 170px;
+
+      grid-template-columns: 32px minmax(0, 1fr) var(--cols);
+      gap: 0 20px;
+      min-height: 48px;
+      padding: 0 16px;
+    }
+
+    .rec-row > .rec-line {
+      display: contents;
+    }
+
+    .rec-row > :is(.check, .rec-name),
+    .rec-line > * {
+      grid-row: 1;
+    }
+
+    .rec-title-box {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .rec-title-box > .rec-next {
+      flex: none;
+    }
+
+    .rec-row :is(.rec-count, .help) {
+      grid-column: 4;
+      justify-content: flex-end;
+      text-align: right;
+    }
+
+    /* 所持数の無い品物は、数を右端に置く */
+    .rec-row:not(:has(.rec-held)) .rec-count {
+      grid-column: 4 / -1;
+    }
+
+    .rec-held {
+      --h: 36px;
+
+      grid-column: 5;
+      margin: 0;
+    }
+
+    /* 面は 36px、押せる範囲は行の高さいっぱい */
+    .rec-held > button::after {
+      inset-block: -6px;
+    }
+
+    .rec-max {
+      grid-template-columns: minmax(0, 1fr) var(--cols);
+      padding: 0 16px 0 68px;
+    }
+
+    .rec-max > .tag {
+      justify-self: center;
+    }
+
+    .grade-btn::after {
+      inset-block: -8px;
+    }
+  }
+
+  /* 下のタブの上に固定する合計 */
+  .rec-shop {
+    --sum-h: 60px;
+
+    padding-bottom: var(--sum-h);
+  }
+
+  html:has(.rec-sum) {
+    scroll-padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 60px + 12px);
+  }
+
+  .rec-sum {
+    position: fixed;
+    inset: auto 0 calc(var(--tabbar-h) + var(--safe-bottom));
+    z-index: 19;
+    border-top: 1px solid var(--line);
+    background: var(--tabbar-bg);
+  }
+
+  /* 下のタブと同じく、iPhone で打っている間だけ隠す (shell.css) */
+  @supports (-webkit-touch-callout: none) {
+    .app:has(main :is(input, textarea):focus) .rec-sum {
+      visibility: hidden;
+    }
+  }
+
+  .rec-sum-in {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 1200px;
+    height: calc(var(--sum-h) - 1px);
+    margin: 0 auto;
+    padding: 0 max(12px, var(--safe-right)) 0 max(var(--gutter), var(--safe-left));
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 広い画面では、上の表の右端にそろえる */
+  @media (min-width: 1000px) {
+    .rec-sum-in {
+      padding-right: max(var(--gutter), var(--safe-right));
+    }
+  }
+
+  .rec-sum b {
+    font-size: var(--fs-xl);
+  }
+
+  .shop-mark {
+    display: inline-block;
+    height: 20px;
+    margin-right: 4px;
+    vertical-align: -0.25em;
+  }
+
+  /* 熟達証書は横長なので、高さを抑えてコインと同じくらいの大きさに見せる */
+  .shop-mark.cert {
+    height: 16px;
+    vertical-align: -0.15em;
+  }
+
+  /* 操作の結果。下のバーの上に浮かせる */
+  .toast-float {
+    inset: auto 16px calc(var(--tabbar-h) + var(--safe-bottom) + 12px);
+    max-width: 480px;
+    height: auto;
+    min-height: 48px;
+    margin-inline: auto;
+    padding: 0 0 0 16px;
+    border-radius: var(--r-row);
+    box-shadow: var(--sh-rim);
+  }
+
+  .app:has(.rec-sum) .toast-float {
+    bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 72px);
+  }
+
+  .toast-float .toast-undo {
+    padding-inline: 16px;
+  }
+
+  @media (max-width: 359px) {
+    .toast-float {
+      inset-inline: 12px;
+      font-size: var(--fs-body);
+    }
+  }
+
+  /* 段階・所持数を選ぶウィンドウ */
+  .pick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px 5px;
+    padding: 0 5px;
+  }
+
+  .pick-grid .chip {
+    justify-content: center;
+    padding-inline: 4px;
+  }
+
+  .pick-grid .chip:not([aria-checked='true']) {
+    color: var(--on-panel-ink);
+  }
+
+  /* 段階を選ぶウィンドウの下の「EXスキルLv.6を解放済み」 */
+  .ex6-check {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 8px;
+  }
+
+  /* ── Hard ── */
+  .hard-done {
+    padding: 2px 12px;
+  }
+
+  .hard-num {
+    font-size: var(--fs-md);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hard-who {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto 16px;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 10px 8px 14px;
+    line-height: 1.25;
+    text-align: left;
+  }
+
+  .hard-who > svg {
+    color: var(--icon);
+  }
+
+  .hard-main,
+  .hard-left {
+    display: grid;
+    min-width: 0;
+  }
+
+  .hard-name {
+    font-size: var(--fs-md);
+  }
+
+  .hard-left {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* 並び順の切り替え。上の「生徒ごと / ステージごと」より小さくする */
+  .hard-sort {
+    width: min(100%, 230px);
+  }
+
+  .hard-sort .seg {
+    --h: 36px;
+
+    padding-inline: 0;
+  }
+
+  .hard-check {
+    margin-block: -4px;
+  }
+
+  .hard-list {
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .hard-row {
+    display: grid;
+    grid-template-columns: 34px repeat(3, minmax(0, 1fr));
+    align-items: center;
+    gap: 5px;
+    margin-top: -1px;
+    padding: 8px 8px 8px 2px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hard-area {
+    font-size: var(--fs-lg);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+
+  .hard-student {
+    /* 括弧で 2 行になった生徒がいても、同じステージのボタンの高さをそろえる */
+    align-self: stretch;
+    display: grid;
+    align-content: center;
+    gap: 3px;
+    min-height: 58px;
+    padding: 4px 0;
+    border-radius: var(--r-key);
+    background: var(--surface-3);
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .hard-cell-name {
+    font-size: 15px;
+    white-space: pre-line;
+  }
+
+  .hard-student:not(.done) .hard-cell-state {
+    color: var(--ink-2);
+  }
+
+  /* 「固有3」と「200個で固有4」は、幅によらず 2 段にする */
+  .hard-cell-state > span {
+    display: block;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 359px) {
+    .hard-cell-state {
+      font-size: var(--fs-note);
+    }
+  }
+
+  .hard-student.done {
+    background: none;
+    color: var(--muted);
+  }
+
+  /* 広い画面では、名前・ステージ・いまの段階・次に要る数を 1 行に並べる */
+  @media (min-width: 720px) {
+    .hard-who {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) 120px 130px 16px;
+      gap: 0 20px;
+      min-height: 44px;
+      padding: 0 16px;
+    }
+
+    .hard-who > :is(.hard-main, .hard-left) {
+      display: contents;
+    }
+
+    .hard-who > * > *,
+    .hard-who > svg {
+      grid-row: 1;
+    }
+
+    .hard-left > .muted {
+      grid-column: 3;
+      text-align: left;
+    }
+
+    .hard-left > .hard-num {
+      grid-column: 4;
+    }
+
+    .hard-who > svg {
+      grid-column: 5;
+    }
+
+    .hard-row {
+      grid-template-columns: 48px repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      padding: 6px 12px 6px 4px;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .hard-student {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      text-align: left;
+    }
+
+    .hard-cell-name {
+      white-space: normal;
+    }
+
+    .hard-cell-state {
+      display: flex;
+      gap: 10px;
+    }
+  }
+
+  /* ── 計算 ── */
+  .calc-inputs {
+    gap: 14px;
+  }
+
+  .calc-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    font-size: var(--fs-sm);
+  }
+
+  .calc-field > .step {
+    max-width: 480px;
+  }
+
+  .calc-label,
+  .calc-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: 480px;
+    white-space: nowrap;
+  }
+
+  .calc-label .seg {
+    --h: 36px;
+
+    flex: 0 1 190px;
+    padding-inline: 0;
+  }
+
+  .calc-row {
+    min-height: var(--h-sm);
+  }
+
+  .calc-row .seg {
+    flex: 0 1 222px;
+    padding-inline: 0 4px;
+  }
+
+  .calc-row .seg > button {
+    font-size: 18px;
+  }
+
+  .calc-row .step {
+    flex: 0 1 172px;
+    padding-inline: 0 4px;
+  }
+
+  /* 広い画面では、名前を左端、入力を右端に置いた行にする。右端は下の表とそろう */
+  @media (min-width: 720px) {
+    .calc-inputs {
+      gap: 0;
+      padding-block: 4px;
+    }
+
+    .calc-field {
+      gap: 0;
+    }
+
+    .calc-field:first-child {
+      grid-template-columns: minmax(0, 1fr) 400px;
+      align-items: center;
+    }
+
+    .calc-field:first-child,
+    .calc-label,
+    .calc-row {
+      min-height: 60px;
+    }
+
+    .calc-field + .calc-field,
+    .calc-row {
+      border-top: 1px solid var(--line);
+    }
+
+    .calc-label,
+    .calc-row {
+      max-width: none;
+    }
+
+    .calc-field > .calc-label + .step {
+      justify-self: end;
+      width: 400px;
+      margin-bottom: 12px;
+    }
+
+    .calc-field .step,
+    .calc-field .seg {
+      padding-inline: 0;
+    }
+
+    .calc-nolimit {
+      padding-right: 0;
+    }
+
+    .calc-table {
+      table-layout: fixed;
+    }
+  }
+
+  .calc-nolimit {
+    padding-right: 8px;
+    color: var(--muted);
+  }
+
+  .calc-panel {
+    position: relative;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  /* 表の「目標」の段の右端に重ねる */
+  .calc-top {
+    position: absolute;
+    inset: 0 6px auto auto;
+    z-index: 1;
+  }
+
+  /* 面の上端に付くので、フォーカスの枠を内側に描く */
+  .calc-top .check {
+    padding-inline: 4px;
+  }
+
+  .calc-top .check:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .calc-wrap {
+    overflow-x: auto;
+  }
+
+  .calc-table {
+    width: 100%;
+    border-spacing: 0;
+    border-collapse: separate;
+    font-size: var(--fs-body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .calc-table :is(th, td) {
+    height: 36px;
+    padding: 0;
+    border-bottom: 1px solid var(--cell-rule);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* EX6 を足した 9 列が iPhone の幅に収まるように詰める */
+  @media (max-width: 599px) {
+    .ex6 .calc-table {
+      font-size: 13px;
+      letter-spacing: -0.02em;
+    }
+
+    .ex6 .calc-table :is(.calc-now, tbody th) {
+      padding-inline: 8px 2px;
+    }
+
+    .ex6 .calc-table tr > :last-child:not(.calc-goal) {
+      padding-right: 8px;
+    }
+  }
+
+  .calc-table th {
+    background: var(--th);
+    color: var(--ink);
+  }
+
+  .calc-table tr > :last-child:not(.calc-goal) {
+    padding-right: 10px;
+  }
+
+  .calc-table :is(.calc-now, tbody th) {
+    padding-inline: 10px 6px;
+    text-align: left;
+  }
+
+  .calc-table tbody th {
+    background: var(--th-row);
+  }
+
+  .calc-table .calc-now {
+    padding-bottom: 7px;
+    background: var(--th-corner);
+    vertical-align: bottom;
+  }
+
+  .calc-table .calc-goal {
+    height: 44px;
+    border-bottom: none;
+    text-align: center;
+  }
+
+  .calc-table tbody tr:last-child > * {
+    border-bottom: none;
+  }
+
+  .calc-table td.zero {
+    color: var(--muted);
+  }
+
+  /* 狭い画面 (SE など) では、数字の間を詰めずに字を小さくする */
+  @media (max-width: 359px) {
+    .calc-label .seg > button {
+      flex: 1 1 auto;
+    }
+
+    .calc-table {
+      font-size: 13px;
+    }
+
+    .ex6 .calc-table {
+      font-size: var(--fs-note);
+      letter-spacing: -0.04em;
+    }
+  }
+}

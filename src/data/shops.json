@@ -1,0 +1,690 @@
+{
+  "proficiency": [
+    {
+      "name": "イロハ（水着）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "イロハ（水着）"
+    },
+    {
+      "name": "イブキ（水着）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "イブキ（水着）"
+    },
+    {
+      "name": "ケイの神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ケイ"
+    },
+    {
+      "name": "アリス（臨戦）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "アリス（臨戦）"
+    },
+    {
+      "name": "ミカ（水着）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ミカ（水着）"
+    },
+    {
+      "name": "ナギサ（水着）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ナギサ（水着）"
+    },
+    {
+      "name": "ネル（制服）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ネル（制服）"
+    },
+    {
+      "name": "リオの神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "リオ"
+    },
+    {
+      "name": "ホシノ（臨戦）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ホシノ（臨戦）"
+    },
+    {
+      "name": "シロコ＊テラーの神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "シロコ＊テラー"
+    },
+    {
+      "name": "ヒナ（ドレス）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ヒナ（ドレス）"
+    },
+    {
+      "name": "ハナコ（水着）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ハナコ（水着）"
+    },
+    {
+      "name": "ミカの神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ミカ"
+    },
+    {
+      "name": "ホシノ（水着）の神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ホシノ（水着）"
+    },
+    {
+      "name": "ワカモの神名文字x5",
+      "price": 2400,
+      "stock": 2,
+      "student": "ワカモ"
+    },
+    {
+      "name": "キリノ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "キリノ（水着）"
+    },
+    {
+      "name": "アツコ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "アツコ（水着）"
+    },
+    {
+      "name": "イブキの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "イブキ"
+    },
+    {
+      "name": "アイリ（バンド）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "アイリ（バンド）"
+    },
+    {
+      "name": "オトギの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "オトギ"
+    },
+    {
+      "name": "トキ（臨戦）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "トキ（臨戦）"
+    },
+    {
+      "name": "コハル（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "コハル（水着）"
+    },
+    {
+      "name": "ミユ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ミユ（水着）"
+    },
+    {
+      "name": "ジュンコ（正月）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ジュンコ（正月）"
+    },
+    {
+      "name": "ユズ（メイド）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ユズ（メイド）"
+    },
+    {
+      "name": "ハスミ（体操服）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ハスミ（体操服）"
+    },
+    {
+      "name": "ヒビキ（応援団）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ヒビキ（応援団）"
+    },
+    {
+      "name": "シズコ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "シズコ（水着）"
+    },
+    {
+      "name": "アヤネ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "アヤネ（水着）"
+    },
+    {
+      "name": "ミチルの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ミチル"
+    },
+    {
+      "name": "フブキの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "フブキ"
+    },
+    {
+      "name": "トモエの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "トモエ"
+    },
+    {
+      "name": "イズミ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "イズミ（水着）"
+    },
+    {
+      "name": "ツルギ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ツルギ（水着）"
+    },
+    {
+      "name": "ノドカの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ノドカ"
+    },
+    {
+      "name": "ノノミの神名文字x5",
+      "price": 1800,
+      "stock": 6,
+      "student": "ノノミ"
+    },
+    {
+      "name": "クルミの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "クルミ"
+    },
+    {
+      "name": "ニコの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ニコ"
+    },
+    {
+      "name": "ヒマリ（臨戦）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ヒマリ（臨戦）"
+    },
+    {
+      "name": "リオ（臨戦）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "リオ（臨戦）"
+    },
+    {
+      "name": "レイサ（マジカル）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "レイサ（マジカル）"
+    },
+    {
+      "name": "スズミ（マジカル）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "スズミ（マジカル）"
+    },
+    {
+      "name": "ハスミ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ハスミ（水着）"
+    },
+    {
+      "name": "セイア（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "セイア（水着）"
+    },
+    {
+      "name": "ノゾミの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ノゾミ"
+    },
+    {
+      "name": "ヒカリの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ヒカリ"
+    },
+    {
+      "name": "アスナ（制服）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "アスナ（制服）"
+    },
+    {
+      "name": "セイアの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "セイア"
+    },
+    {
+      "name": "サクラコ（アイドル）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "サクラコ（アイドル）"
+    },
+    {
+      "name": "マリー（アイドル）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "マリー（アイドル）"
+    },
+    {
+      "name": "ヒヨリ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ヒヨリ（水着）"
+    },
+    {
+      "name": "サオリ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "サオリ（水着）"
+    },
+    {
+      "name": "ヨシミ（バンド）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ヨシミ（バンド）"
+    },
+    {
+      "name": "カズサ（バンド）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "カズサ（バンド）"
+    },
+    {
+      "name": "アコ（ドレス）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "アコ（ドレス）"
+    },
+    {
+      "name": "マコトの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "マコト"
+    },
+    {
+      "name": "ウイ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ウイ（水着）"
+    },
+    {
+      "name": "ヒナタ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ヒナタ（水着）"
+    },
+    {
+      "name": "ナギサの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ナギサ"
+    },
+    {
+      "name": "トキの神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "トキ"
+    },
+    {
+      "name": "ハルナ（正月）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ハルナ（正月）"
+    },
+    {
+      "name": "フウカ（正月）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "フウカ（正月）"
+    },
+    {
+      "name": "ユウカ（体操服）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ユウカ（体操服）"
+    },
+    {
+      "name": "マリー（体操服）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "マリー（体操服）"
+    },
+    {
+      "name": "イズナ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "イズナ（水着）"
+    },
+    {
+      "name": "チセ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "チセ（水着）"
+    },
+    {
+      "name": "アル（正月）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "アル（正月）"
+    },
+    {
+      "name": "ムツキ（正月）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ムツキ（正月）"
+    },
+    {
+      "name": "アズサ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "アズサ（水着）"
+    },
+    {
+      "name": "マシロ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "マシロ（水着）"
+    },
+    {
+      "name": "ヒナ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ヒナ（水着）"
+    },
+    {
+      "name": "イオリ（水着）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "イオリ（水着）"
+    },
+    {
+      "name": "ネル（バニーガール）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "ネル（バニーガール）"
+    },
+    {
+      "name": "カリン（バニーガール）の神名文字x5",
+      "price": 1800,
+      "stock": 2,
+      "student": "カリン（バニーガール）"
+    },
+    {
+      "name": "神名のカケラx5",
+      "price": 600,
+      "stock": 5
+    },
+    {
+      "name": "最上級レポートx10",
+      "price": 1500,
+      "stock": 4
+    },
+    {
+      "name": "チタン撃針x10",
+      "price": 1500,
+      "stock": 2
+    },
+    {
+      "name": "クレジットポイントx5000K",
+      "price": 1500,
+      "stock": 4
+    },
+    {
+      "name": "T2装備設計図選択ボックスx15",
+      "price": 300,
+      "stock": 100
+    },
+    {
+      "name": "T3装備設計図選択ボックスx20",
+      "price": 480,
+      "stock": 100
+    },
+    {
+      "name": "T4装備設計図選択ボックスx30",
+      "price": 840,
+      "stock": 100
+    },
+    {
+      "name": "T5装備設計図選択ボックスx35",
+      "price": 1260,
+      "stock": 100
+    },
+    {
+      "name": "T6装備設計図選択ボックスx40",
+      "price": 1600,
+      "stock": 100
+    },
+    {
+      "name": "T7装備設計図選択ボックスx45",
+      "price": 2000,
+      "stock": 100
+    },
+    {
+      "name": "T8装備設計図選択ボックスx50",
+      "price": 2400,
+      "stock": 100
+    },
+    {
+      "name": "T9装備設計図選択ボックスx55",
+      "price": 2800,
+      "stock": 100
+    }
+  ],
+  "wanted": [
+    {
+      "name": "キリノ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "キリノ（水着）"
+    },
+    {
+      "name": "アツコ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "アツコ（水着）"
+    },
+    {
+      "name": "イブキの神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "イブキ"
+    },
+    {
+      "name": "アイリ（バンド）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "アイリ（バンド）"
+    },
+    {
+      "name": "オトギの神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "オトギ"
+    },
+    {
+      "name": "トキ（臨戦）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "トキ（臨戦）"
+    },
+    {
+      "name": "コハル（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "コハル（水着）"
+    },
+    {
+      "name": "ミユ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ミユ（水着）"
+    },
+    {
+      "name": "ジュンコ（正月）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ジュンコ（正月）"
+    },
+    {
+      "name": "ユズ（メイド）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ユズ（メイド）"
+    },
+    {
+      "name": "ハスミ（体操服）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ハスミ（体操服）"
+    },
+    {
+      "name": "ヒビキ（応援団）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ヒビキ（応援団）"
+    },
+    {
+      "name": "シズコ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "シズコ（水着）"
+    },
+    {
+      "name": "アヤネ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "アヤネ（水着）"
+    },
+    {
+      "name": "ミチルの神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ミチル"
+    },
+    {
+      "name": "フブキの神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "フブキ"
+    },
+    {
+      "name": "トモエの神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "トモエ"
+    },
+    {
+      "name": "イズミ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "イズミ（水着）"
+    },
+    {
+      "name": "ツルギ（水着）の神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ツルギ（水着）"
+    },
+    {
+      "name": "ノドカの神名文字x5",
+      "price": 50,
+      "stock": 16,
+      "student": "ノドカ"
+    },
+    {
+      "name": "初級戦術教育BD(各校)x1",
+      "price": 80,
+      "stock": 15
+    },
+    {
+      "name": "中級戦術教育BD(各校)x1",
+      "price": 160,
+      "stock": 8
+    },
+    {
+      "name": "上級戦術教育BD(各校)x1",
+      "price": 400,
+      "stock": 4
+    },
+    {
+      "name": "最上級戦術教育BD(各校)x1",
+      "price": 800,
+      "stock": 2
+    },
+    {
+      "name": "初級技術ノート(各校)x1",
+      "price": 24,
+      "stock": 20
+    },
+    {
+      "name": "中級技術ノート(各校)x1",
+      "price": 40,
+      "stock": 10
+    },
+    {
+      "name": "上級技術ノート(各校)x1",
+      "price": 80,
+      "stock": 7
+    },
+    {
+      "name": "最上級技術ノート(各校)x1",
+      "price": 200,
+      "stock": 4
+    },
+    {
+      "name": "初級オーパーツx1",
+      "price": 24,
+      "stock": 25
+    },
+    {
+      "name": "中級オーパーツx1",
+      "price": 40,
+      "stock": 15
+    },
+    {
+      "name": "上級オーパーツx1",
+      "price": 80,
+      "stock": 8
+    },
+    {
+      "name": "最上級オーパーツx1",
+      "price": 200,
+      "stock": 5
+    }
+  ]
+}

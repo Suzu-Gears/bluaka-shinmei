@@ -1,0 +1,109 @@
+/* 設定のウィンドウ */
+@layer screens {
+  .list-row :is(span.title, span.sub) {
+    display: block;
+  }
+
+  .setting-row .title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 語の途中で折らない。長い題は、折ってよい所に <wbr> を入れておく */
+  .setting-row h3,
+  .setting-row .sub > span {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  .setting-row h3 {
+    text-wrap: balance;
+  }
+
+  .setting-row .sub {
+    line-height: 1.4;
+  }
+
+  .list-row.bad .sub,
+  .list-row.bad > :is(svg:first-child, .badge-host),
+  .setting-row.bad .title {
+    color: var(--danger);
+  }
+
+  /* 欄やボタンを、題の下に置く */
+  .setting-row.stacked {
+    flex-direction: column;
+    align-items: stretch;
+    padding-block: 10px 12px;
+  }
+
+  .key-panel {
+    display: grid;
+    gap: 10px;
+  }
+
+  /* 表示の切り替え (目の絵) は、欄の中の右端に置く */
+  .key-line {
+    position: relative;
+  }
+
+  .key-show {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    translate: 0 -50%;
+  }
+
+  /* 幅の狭い画面 (SE など) */
+  @media (max-width: 359px) {
+    .setting-row .title {
+      font-size: 15px;
+    }
+  }
+
+  .key-box,
+  input.key-box {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 6px;
+    border: none;
+    border-radius: var(--r-field);
+    background: var(--field);
+    box-shadow: inset 0 0 0 1px var(--line-strong);
+    color: var(--ink);
+    font-family: ui-monospace, 'Cascadia Code', Menlo, monospace;
+    font-size: var(--fs-sm);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* 字が中央からずれないよう、目の絵の分を左右とも空ける。狭い画面では入りきらないので右だけ */
+  .key-line .key-box {
+    padding-inline: 44px;
+  }
+
+  @media (max-width: 359px) {
+    .key-line .key-box {
+      padding-inline: 4px 40px;
+    }
+  }
+
+  input.key-box[aria-invalid='true'] {
+    box-shadow: inset 0 0 0 2px var(--danger);
+  }
+
+  .field-error {
+    color: var(--danger);
+  }
+
+  /* 保存するパスワードの名前。display:none だとブラウザが無視するので、見えない大きさで置く */
+  .credential-username {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
