@@ -465,6 +465,10 @@
   }
 
   /* 段階・所持数を選ぶウィンドウ */
+  .pick-note {
+    text-align: center;
+  }
+
   .pick-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

@@ -34,7 +34,7 @@ export type CalcInput = 'price' | 'total';
 export interface LocalState {
   tab: Tab;
   shop: ShopId;
-  /** Hard を生徒ごとに見るか、ステージごとに見るか */
+  /** Hard をステージごとに見るか、生徒ごとに見るか */
   hardView: HardView;
   /** Hard の生徒の並び順 */
   hardSort: HardSort;
@@ -103,7 +103,7 @@ function loadLocal(): LocalState {
   return {
     tab: raw.tab === 'hard' || raw.tab === 'calc' ? raw.tab : 'shop',
     shop: raw.shop === 'wanted' ? 'wanted' : 'proficiency',
-    hardView: raw.hardView === 'stage' ? 'stage' : 'student',
+    hardView: raw.hardView === 'student' ? 'student' : 'stage',
     hardSort: raw.hardSort === 'grade' ? 'grade' : 'name',
     hardTodo: raw.hardTodo !== false,
     shopChecked: raw.shopChecked === true,

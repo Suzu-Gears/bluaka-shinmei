@@ -23,8 +23,8 @@ import PickSheet from './PickSheet';
 import { hardText } from '../text';
 
 const VIEWS: { value: HardView; label: string }[] = [
-  { value: 'student', label: '生徒ごと' },
   { value: 'stage', label: 'ステージごと' },
+  { value: 'student', label: '生徒ごと' },
 ];
 
 const SORTS: { value: HardSort; label: string }[] = [
@@ -32,13 +32,17 @@ const SORTS: { value: HardSort; label: string }[] = [
   { value: 'grade', label: '★順' },
 ];
 
+/** その生徒の神名文字が出る所。「Hard 5・12」 */
+const dropAreas = (student: string) =>
+  `Hard ${HARD_STUDENTS.find((s) => s.student === student)?.areas.join('・') ?? ''}`;
+
 /** Hard で神名文字が出る生徒。押すと固有の段階 (と EX スキル Lv.6) を選ぶ */
 export default function HardScreen() {
   const doc = useStore((s) => s.doc);
   const view = useStore((s) => s.local.hardView);
   const sort = useStore((s) => s.local.hardSort);
   const todoOnly = useStore((s) => s.local.hardTodo);
-  const [pick, setPick] = useState<{ student: string; area?: number } | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
 
   const todo = hardTodoStudents(doc, sort);
   const done = (student: string) => elephLeft(doc, student, hardGradeOf(doc, student)) === 0;
@@ -75,10 +79,10 @@ export default function HardScreen() {
               const step = next(s.student);
               return (
                 <li key={s.student}>
-                  <button className="hard-who" onClick={() => setPick({ student: s.student })}>
+                  <button className="hard-who" onClick={() => setPick(s.student)}>
                     <span className="hard-main">
                       <span className="hard-name">{s.student}</span>
-                      <span className="muted">Hard {s.areas.join('・')}</span>
+                      <span className="muted">{dropAreas(s.student)}</span>
                     </span>
                     <span className="hard-left">
                       {step && (
@@ -122,7 +126,7 @@ export default function HardScreen() {
                         <button
                           key={k}
                           className={`hard-student${isDone ? ' done' : ''}`}
-                          onClick={() => setPick({ student, area: a.area })}
+                          onClick={() => setPick(student)}
                           aria-label={`Hard ${a.area}-${k + 1} ${student}: ${state}${step ? ` ${step}` : ''} ${ex6(student)}`}
                         >
                           {/* 「イロハ（水着）」は括弧の前で改行する */}
@@ -160,13 +164,14 @@ export default function HardScreen() {
 
       <PickSheet<Grade>
         open={pick !== null}
-        title={pick ? pick.student + (pick.area ? ` (Hard ${pick.area})` : '') : ''}
+        title={pick ?? ''}
+        note={pick ? dropAreas(pick) : undefined}
         options={GRADES}
-        value={pick ? hardGradeOf(doc, pick.student) : undefined}
-        onPick={(g) => pick && setHardGrade(pick.student, g)}
+        value={pick ? hardGradeOf(doc, pick) : undefined}
+        onPick={(g) => pick && setHardGrade(pick, g)}
         onClose={() => setPick(null)}
       >
-        <Ex6Check student={pick?.student ?? null} />
+        <Ex6Check student={pick} />
       </PickSheet>
     </div>
   );
