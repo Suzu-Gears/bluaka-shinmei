@@ -241,12 +241,10 @@
 
   .stars.inside > span {
     position: absolute;
-    inset: 1px 1px 0 0;
+    inset: 1px 0 0;
     display: grid;
     place-items: center;
     font-size: 12px;
-    font-style: italic;
-    font-weight: 700;
     line-height: 1;
     letter-spacing: 0;
     -webkit-text-stroke: 2px rgb(255 255 255 / 85%);
