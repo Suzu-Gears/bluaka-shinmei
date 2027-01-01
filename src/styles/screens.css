@@ -805,26 +805,9 @@
   }
 
   .calc-panel {
-    position: relative;
     gap: 0;
     padding: 0;
     overflow: hidden;
-  }
-
-  /* 表の「目標」の段の右端に重ねる */
-  .calc-top {
-    position: absolute;
-    inset: 0 6px auto auto;
-    z-index: 1;
-  }
-
-  /* 面の上端に付くので、フォーカスの枠を内側に描く */
-  .calc-top .check {
-    padding-inline: 4px;
-  }
-
-  .calc-top .check:focus-visible {
-    outline-offset: -3px;
   }
 
   .calc-wrap {
@@ -888,7 +871,7 @@
   }
 
   .calc-table .calc-goal {
-    height: 44px;
+    height: 30px;
     border-bottom: none;
     text-align: center;
   }

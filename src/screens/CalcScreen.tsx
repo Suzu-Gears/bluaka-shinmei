@@ -118,12 +118,12 @@ export default function CalcScreen() {
           title="必要な神名のカケラ"
           help={<HelpButton title="必要な神名のカケラ" text={calcText.needHelp} />}
         />
+        <div className="rec-filter">
+          <CheckBox checked={ex6} onChange={toggleEx6}>
+            EX6も表示
+          </CheckBox>
+        </div>
         <div className={`panel calc-panel${ex6 ? ' ex6' : ''}`}>
-          <div className="calc-top">
-            <CheckBox checked={ex6} label="EX6も表に出す" onChange={toggleEx6}>
-              EX6
-            </CheckBox>
-          </div>
           <div className="calc-wrap">
             <table className="calc-table">
               <thead>
