@@ -751,7 +751,7 @@
     }
   }
 
-  /* 広い画面では、名前を左端、入力を右端に置いた行にする。右端は下の表とそろう */
+  /* 広い画面では、名前を左端、入力を右端に置いた行にする */
   @media (min-width: 720px) {
     .calc-inputs {
       gap: 0;
@@ -798,10 +798,6 @@
     .calc-nolimit {
       padding-right: 0;
     }
-
-    .calc-table {
-      table-layout: fixed;
-    }
   }
 
   .calc-nolimit {
@@ -819,8 +815,10 @@
     overflow-x: auto;
   }
 
+  /* 目標の列はどれも同じ幅。列の色分けと中央ぞろえは、ゲームの相性情報の表と同じ */
   .calc-table {
     width: 100%;
+    table-layout: fixed;
     border-spacing: 0;
     border-collapse: separate;
     font-size: var(--fs-body);
@@ -831,7 +829,7 @@
     height: 36px;
     padding: 0;
     border-bottom: 1px solid var(--cell-rule);
-    text-align: right;
+    text-align: center;
     white-space: nowrap;
   }
 
@@ -842,12 +840,12 @@
       letter-spacing: -0.02em;
     }
 
-    .ex6 .calc-table :is(.calc-now, tbody th) {
-      padding-inline: 8px 2px;
+    .ex6 .calc-table .calc-now {
+      width: 67px;
     }
 
-    .ex6 .calc-table tr > :last-child:not(.calc-goal) {
-      padding-right: 8px;
+    .ex6 .calc-table :is(.calc-now, tbody th) {
+      padding-left: 7px;
     }
   }
 
@@ -856,13 +854,17 @@
     color: var(--ink);
   }
 
-  .calc-table tr > :last-child:not(.calc-goal) {
-    padding-right: 10px;
+  .calc-table :is(.calc-now, tbody th) {
+    padding-left: 10px;
+    text-align: left;
   }
 
-  .calc-table :is(.calc-now, tbody th) {
-    padding-inline: 10px 6px;
-    text-align: left;
+  .calc-table thead tr + tr > :nth-child(even) {
+    background: var(--th-alt);
+  }
+
+  .calc-table td:nth-child(odd) {
+    background: var(--cell-alt);
   }
 
   .calc-table tbody th {
@@ -870,6 +872,7 @@
   }
 
   .calc-table .calc-now {
+    width: 78px;
     padding-bottom: 7px;
     background: var(--th-corner);
     vertical-align: bottom;
@@ -878,7 +881,6 @@
   .calc-table .calc-goal {
     height: 30px;
     border-bottom: none;
-    text-align: center;
   }
 
   .calc-table tbody tr:last-child > * {

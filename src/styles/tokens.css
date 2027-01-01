@@ -122,10 +122,12 @@
     --tab-ink: #2d4562;
     --tab-gap: #c3cdd3;
 
-    /* 表。見出しの段・左上の角・行の名前の列・横の線・外の枠 */
+    /* 表。見出しの段・その1列おき・左上の角・行の名前の列・本体の1列おき・横の線・外の枠 */
     --th: #e6f7fc;
+    --th-alt: #dfeff2;
     --th-corner: #d9ecf3;
     --th-row: #e8edf0;
+    --cell-alt: #f0f1f2;
     --cell-rule: #d1dfe3;
     --table-edge: #9fb3bf;
 
