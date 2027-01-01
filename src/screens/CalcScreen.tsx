@@ -50,10 +50,7 @@ export default function CalcScreen() {
   return (
     <div className="screen">
       <section className="section">
-        <SectionHead
-          title="持っている数"
-          help={<HelpButton title="カケラで買った数" text={calcText.boughtHelp} />}
-        />
+        <SectionHead title="所持数と購入状況" />
         <div className="panel calc-inputs">
           <div className="calc-row calc-held">
             <span>神名文字の所持数</span>
@@ -69,9 +66,12 @@ export default function CalcScreen() {
           </div>
           <div className="calc-field">
             <div className="calc-label">
-              <span>カケラで買った数</span>
+              <span className="calc-name">
+                カケラでの購入
+                <HelpButton title="カケラでの購入" text={calcText.boughtHelp} />
+              </span>
               <Segment
-                label="カケラで買った数の入力方法"
+                label="カケラでの購入の入力方法"
                 options={INPUTS}
                 value={input}
                 onChange={(v) => setLocal({ calcInput: v })}

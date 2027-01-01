@@ -44,7 +44,7 @@ export interface LocalState {
   shopChecked: boolean;
   /** ショップで、完凸 (最大の段階) の生徒の品物を隠すか */
   shopHideMax: boolean;
-  /** 計算の「カケラで買った数」を、単価と購入可能数で入れるか、累計で入れるか */
+  /** 計算の「カケラでの購入」を、単価と購入可能数で入れるか、累計で入れるか */
   calcInput: CalcInput;
 }
 

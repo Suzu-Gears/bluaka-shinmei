@@ -487,13 +487,15 @@
     color: var(--on-panel-ink);
   }
 
-  /* 段階を選ぶウィンドウの下の「EXスキルLv.6を解放済み」 */
-  .ex6-check {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 8px;
+  /* 段階を選ぶウィンドウの下の「EXスキルの上限をLv.6に解放済み」 */
+  .ex6-check > * {
+    white-space: normal;
+  }
+
+  .ex6-cost {
+    display: block;
+    color: var(--muted);
+    font-size: var(--fs-sm);
   }
 
   /* ── Hard ── */
@@ -715,6 +717,13 @@
   }
 
   /* 1 つずつの幅が狭く、すき間が目立つので、上下の数字の入力 (.step) と同じすき間にする */
+  /* 名前と「?」 */
+  .calc-name {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
   .calc-row .seg {
     flex: 0 1 222px;
     gap: 0;
