@@ -900,7 +900,7 @@
     }
 
     .calc-table {
-      font-size: 13px;
+      font-size: var(--fs-note);
     }
 
     .ex6 .calc-table {

@@ -21,8 +21,8 @@ import { CalcInput, setLocal, useStore } from '../store/store';
 import { calcText } from '../text';
 
 const INPUTS: readonly { value: CalcInput; label: string }[] = [
-  { value: 'price', label: '単価' },
   { value: 'total', label: '累計' },
+  { value: 'price', label: '単価' },
 ];
 const PRICES = Array.from({ length: PRICE_MAX }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }));
 
@@ -33,9 +33,10 @@ const PRICES = Array.from({ length: PRICE_MAX }, (_, i) => ({ value: String(i + 
  */
 export default function CalcScreen() {
   const [held, setHeld] = useState(0);
-  const [bought, setBought] = useState(0);
+  /** 最初は、単価がいちばん高い (必要なカケラがいちばん多い) 状態で見せる */
+  const [bought, setBought] = useState(BOUGHT_MAX);
   const [ex6, setEx6] = useState(false);
-  const input = useStore((s) => s.local.calcInput);
+  const input = useStore((s) => s.local.calcBy);
   /** 覚えておくのは累計だけ。単価と購入可能数は累計から出す (入れ方を切り替えても数が変わらない) */
   const { price, left } = priceFromBought(bought);
   const steps = ex6 ? CALC_STEPS : CALC_STEPS.filter((s) => s !== 'EX6');
@@ -74,7 +75,7 @@ export default function CalcScreen() {
                 label="カケラでの購入の入力方法"
                 options={INPUTS}
                 value={input}
-                onChange={(v) => setLocal({ calcInput: v })}
+                onChange={(v) => setLocal({ calcBy: v })}
               />
             </div>
             {input === 'total' ? (

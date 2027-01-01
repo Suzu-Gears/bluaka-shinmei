@@ -27,9 +27,9 @@ const HISTORY_LIMIT = 50;
 /** 同じ項目を続けて直したとき、1 つの「元に戻す」にまとめる間隔 */
 const COALESCE_MS = 4000;
 
-export type Tab = 'shop' | 'hard' | 'calc';
+export type Tab = 'calc' | 'shop' | 'hard';
 export type HardView = 'student' | 'stage';
-export type CalcInput = 'price' | 'total';
+export type CalcInput = 'total' | 'price';
 
 export interface LocalState {
   tab: Tab;
@@ -44,8 +44,8 @@ export interface LocalState {
   shopChecked: boolean;
   /** ショップで、完凸 (最大の段階) の生徒の品物を隠すか */
   shopHideMax: boolean;
-  /** 計算の「カケラでの購入」を、単価と購入可能数で入れるか、累計で入れるか */
-  calcInput: CalcInput;
+  /** 計算の「カケラでの購入」を、累計で入れるか、単価と購入可能数で入れるか */
+  calcBy: CalcInput;
 }
 
 interface Change {
@@ -101,14 +101,14 @@ function parse(raw: string | null): unknown {
 function loadLocal(): LocalState {
   const raw = (parse(safeGet(LOCAL_KEY)) ?? {}) as Partial<LocalState>;
   return {
-    tab: raw.tab === 'hard' || raw.tab === 'calc' ? raw.tab : 'shop',
+    tab: raw.tab === 'shop' || raw.tab === 'hard' ? raw.tab : 'calc',
     shop: raw.shop === 'wanted' ? 'wanted' : 'proficiency',
     hardView: raw.hardView === 'student' ? 'student' : 'stage',
     hardSort: raw.hardSort === 'grade' ? 'grade' : 'name',
     hardTodo: raw.hardTodo !== false,
     shopChecked: raw.shopChecked === true,
     shopHideMax: raw.shopHideMax === true,
-    calcInput: raw.calcInput === 'total' ? 'total' : 'price',
+    calcBy: raw.calcBy === 'price' ? 'price' : 'total',
   };
 }
 

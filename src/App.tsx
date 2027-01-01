@@ -14,9 +14,9 @@ import Settings from './sheets/Settings';
 import { openSettings } from './sheets/settings/settingsNav';
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
+  { id: 'calc', label: '計算', icon: 'calc' },
   { id: 'shop', label: 'ショップ', icon: 'shop' },
   { id: 'hard', label: 'Hard', icon: 'flag' },
-  { id: 'calc', label: '計算', icon: 'calc' },
 ];
 
 export default function App() {
@@ -64,9 +64,9 @@ export default function App() {
       {/* tabIndex は、フォーカスの戻り先が無くなったときに受けるため (ui/focus.ts) */}
       <main tabIndex={-1}>
         <div role="tabpanel" id="tab-panel" aria-labelledby={`tab-${tab}`}>
+          {tab === 'calc' && <CalcScreen />}
           {tab === 'shop' && <ShopScreen />}
           {tab === 'hard' && <HardScreen />}
-          {tab === 'calc' && <CalcScreen />}
         </div>
       </main>
 

@@ -30,7 +30,7 @@ export type HelpText = readonly (string | HelpList | HelpTable)[];
 export const calcText = {
   /** 「カケラでの購入」の「?」 */
   boughtHelp: [
-    '購入画面の単価と、MAXを押したときに出る購入可能数を入力します。',
+    'これまでにカケラで買った神名文字の累計を入力します。80個を超えている場合も80と入力します。',
     {
       columns: ['単価', '累計'],
       rows: Array.from({ length: PRICE_MAX }, (_, i) => [
@@ -38,7 +38,7 @@ export const calcText = {
         i + 1 < PRICE_MAX ? `${i * PRICE_SPAN + 1}〜${(i + 1) * PRICE_SPAN}個目` : `${BOUGHT_MAX + 1}個目〜`,
       ]),
     },
-    '次の★に必要な数でMAXが止まったときは「累計」に切り替えて入力してください。80個を超えている場合も80と入力します。',
+    '累計が分からない場合は「単価」に切り替えて、購入画面の単価と、MAXを押したときに出る購入可能数を入力してください。次の★に必要な数でMAXが止まったときは、累計で入力してください。',
     'ショップの一覧に出る「あと○回購入可能」とは別の数です。',
   ] satisfies HelpText,
   /** 「必要な神名のカケラ」の「?」 */
