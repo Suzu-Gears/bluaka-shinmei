@@ -107,12 +107,12 @@
     --gap-b: 4px;
 
     flex: none;
-    width: 34px;
-    margin: 0;
+    width: 30px;
+    margin: 0 2px;
   }
 
   .rec-count .cell.wide {
-    width: 42px;
+    width: 38px;
   }
 
   /* 面の幅は狭くても、押せる範囲は 44px にする (左右の字に重ねる) */
@@ -124,21 +124,16 @@
     z-index: -1;
   }
 
+  .rec-count .cell::before {
+    inset-inline: -7px;
+  }
+
   .rec-held > .step-minus::after {
     inset: 0 0 0 -8px;
   }
 
   .rec-held > .step-plus::after {
     inset: 0 -8px 0 0;
-  }
-
-  /* 0 も、入れた数と同じ見た目にする */
-  .rec-count .cell:not(:focus-within) {
-    --face: var(--cell);
-  }
-
-  .rec-count .cell:not(:focus-within) .num-input::placeholder {
-    color: var(--ink);
   }
 
   /* 所持数。− と ＋ は同じ幅にし、右端にそろえる */
@@ -383,6 +378,13 @@
 
   html:has(.rec-sum) {
     scroll-padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 60px + 12px);
+  }
+
+  /* スマホの横向きでは、一覧が見えるよう低くする */
+  @media (max-height: 540px) and (orientation: landscape) {
+    .rec-shop {
+      --sum-h: 40px;
+    }
   }
 
   .rec-sum {
