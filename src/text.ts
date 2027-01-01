@@ -3,7 +3,7 @@
  *
  * - 入れるもの: 「?」の説明、案内、注記、お知らせ、エラー
  * - 入れないもの: ボタン・見出し・欄の名前などの短い言葉 (使う場所に書く)
- * - 「?」の説明は、1 行が 1 段落。いくつも並べるときは { head, list } で箇条書きにする
+ * - 「?」の説明は、1 行が 1 段落
  * - 日本語と半角の数字・英字の間には、空白を入れない
  * - ${...} には、数や名前が入る
  * - 「」で書いたボタンや画面の名前は、実物の名前と合わせる
@@ -11,18 +11,13 @@
 
 import { BOUGHT_MAX, PRICE_MAX, PRICE_SPAN } from './model/records';
 
-/** 見出しの付いた箇条書き */
-export interface HelpList {
-  head: string;
-  list: readonly string[];
-}
 /** 小さな表。各行の先頭が行の見出し */
 export interface HelpTable {
   columns: readonly string[];
   rows: readonly (readonly string[])[];
 }
 /** 「?」の説明。文字列は 1 つが 1 段落 */
-export type HelpText = readonly (string | HelpList | HelpTable)[];
+export type HelpText = readonly (string | HelpTable)[];
 
 // ── 画面 ───────────────────────────────────────────────────────────────────
 
@@ -134,21 +129,12 @@ export const syncText = {
 /** 同期のエラー */
 export const syncErrorText = {
   unauthorized: 'この同期コードは使えません。再発行されて無効になったか、入力内容が誤っています。',
-  /** サーバーの環境変数 SYNC_INVITE を設定したときだけ出る */
-  needInvite: '同期コードの発行にはサーバーの管理者が決めた招待コードが必要です。',
   tooManyTries: '試行回数が多すぎます。しばらく待ってから再度お試しください。',
-  tooLarge: 'データ容量の上限を超えているため保存できません。',
-  /** D1 はサーバーのデータベース。サーバーを用意する人向け */
-  noDatabase: 'サーバーのD1が設定されていません。',
   /** detail は「500 x」 */
   failed: (detail: string) => `同期に失敗しました (${detail})`,
   unreachable: '同期サーバーに接続できませんでした。',
   badResponse: (status: number) => `同期サーバーから異常な応答が返されました (${status})`,
-  notIssued: '同期コードを発行できませんでした。',
-  notRotated: '同期コードを更新できませんでした。',
-  badRemote: '同期サーバーのデータを読み込めませんでした。',
   busy: 'ほかの端末の保存と重なったため同期できませんでした。少し待ってから再度お試しください。',
-  settingsChanged: '処理中に同期設定が変更されたため、新しい同期コードは適用されていません。',
 };
 
 // ── アプリの更新・保存・元に戻す・コピー ─────────────────────────────────────────────

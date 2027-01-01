@@ -21,7 +21,7 @@
     inset: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: calc(var(--topbar-h) + var(--safe-top) + var(--ribbon-h, 0px) + 16px) max(var(--gutter), var(--safe-right))
+    padding: calc(var(--topbar-h) + var(--safe-top) + 16px) max(var(--gutter), var(--safe-right))
       calc(var(--safe-bottom) + 16px) max(var(--gutter), var(--safe-left));
   }
 

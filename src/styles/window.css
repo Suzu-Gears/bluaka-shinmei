@@ -60,10 +60,6 @@
     outline: none;
   }
 
-  .sheet-tall {
-    height: 100%;
-  }
-
   .sheet-head {
     position: relative;
     display: flex;

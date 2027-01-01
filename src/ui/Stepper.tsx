@@ -16,8 +16,6 @@ interface Props {
   next?: (value: number, dir: -1 | 1) => number;
   /** 両端の MIN / MAX を出すか */
   ends?: boolean;
-  /** 数字の後ろに添える単位 */
-  unit?: string;
   /** 真ん中に置くもの。無ければ数字を直接打てる欄 */
   children?: ReactNode;
   className?: string;
@@ -39,7 +37,6 @@ export default function Stepper({
   onChange,
   next = (v, dir) => v + dir,
   ends = true,
-  unit,
   children,
   className,
 }: Props) {
@@ -116,7 +113,6 @@ export default function Stepper({
               blankZero={false}
               max={max}
             />
-            {unit && <small>{unit}</small>}
           </>
         )}
       </div>

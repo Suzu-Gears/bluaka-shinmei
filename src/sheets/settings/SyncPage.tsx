@@ -1,11 +1,9 @@
 import { useState } from 'react';
 import { formatDateTime } from '../../model/time';
-import { SyncError } from '../../sync/client';
 import type { SyncEngine, SyncPhase, SyncStatus } from '../../sync/createEngine';
 import ConfirmSheet from '../../ui/ConfirmSheet';
 import HelpButton from '../../ui/HelpButton';
 import { IconName } from '../../ui/Icon';
-import TextInput from '../../ui/TextInput';
 import { keepFocus } from '../../ui/focus';
 import { notify } from '../../ui/notify';
 import { JoinForm, KeyPanel } from './KeyForms';
@@ -167,18 +165,13 @@ interface StartProps {
   onStart: () => void;
 }
 
-/** 同期コードを発行して同期を始める。サーバーが招待制なら、断られたときに招待コードの欄を出す */
+/** 同期コードを発行して同期を始める */
 function StartRow({ engine, busy, run, onStart }: StartProps) {
-  const [invite, setInvite] = useState('');
-  const [needInvite, setNeedInvite] = useState(false);
   const start = () =>
-    run(
-      async () => {
-        await engine.startWithNewKey(invite || undefined);
-        onStart();
-      },
-      (e) => e instanceof SyncError && e.status === 403 && setNeedInvite(true),
-    );
+    run(async () => {
+      await engine.startWithNewKey();
+      onStart();
+    });
   return (
     <SettingRow
       title="同期コードを発行"
@@ -186,12 +179,6 @@ function StartRow({ engine, busy, run, onStart }: StartProps) {
       help={<SyncHelp />}
       stacked
     >
-      {needInvite && (
-        <label className="field">
-          <span className="field-label">招待コード</span>
-          <TextInput value={invite} onChange={(e) => setInvite(e.target.value)} />
-        </label>
-      )}
       <button className="btn btn-do btn-block" disabled={busy} onClick={start}>
         発行
       </button>

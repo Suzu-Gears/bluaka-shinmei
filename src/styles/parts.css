@@ -224,11 +224,6 @@
     gap: 6px;
   }
 
-  .section-side {
-    justify-self: end;
-    font-size: var(--fs-body);
-  }
-
   /* 見出しの横の「?」。見た目は 20px、押せる範囲は 44px */
   .help-btn {
     position: relative;
@@ -261,25 +256,6 @@
     color: var(--ink-2);
     font-size: var(--fs-sm);
     line-height: 1.6;
-  }
-
-  .help-body dl {
-    display: grid;
-    gap: 10px;
-  }
-
-  .help-body dt {
-    color: var(--ink);
-  }
-
-  .help-list h3 {
-    color: var(--ink);
-    font-size: inherit;
-  }
-
-  .help-list ul {
-    padding-left: 1.4em;
-    list-style: disc;
   }
 
   /* 白い面の中に置くので、枠で囲む */
@@ -489,21 +465,6 @@
     outline: none;
   }
 
-  /* 単位を添えるときは、数字と単位をまとめて中央に置く。
-     桁数 (--len) が多いほど単位の右の空きを減らし、数字が切れないようにする */
-  .step-value:has(small) input {
-    flex: 1;
-    min-width: 0;
-    text-align: right;
-    text-align-last: right;
-  }
-
-  .step-value > small {
-    flex: 0 0 max(1em, 50% + 0.5em - var(--len, 2) * 0.28em);
-    font-size: inherit;
-    text-align: left;
-  }
-
   .step-value:focus-within::before {
     outline: 3px solid var(--focus);
     outline-offset: 2px;
@@ -514,7 +475,6 @@
   }
 
   /* ── 入力欄 ── 字は 16px (それより小さいと iOS が拡大する)。線は影で描き、太さが変わっても字が動かない */
-  .text-input,
   .num-input {
     --edge: inset 0 0 0 1px var(--line-strong);
 
@@ -531,61 +491,19 @@
     font-size: var(--fs-sm);
   }
 
-  :is(.text-input, .num-input):focus {
+  .num-input:focus {
     --edge: inset 0 0 0 2px var(--focus-in);
 
     outline: none;
   }
 
-  :is(.text-input, .num-input)::placeholder {
+  .num-input::placeholder {
     color: var(--placeholder);
     opacity: 1;
   }
 
-  :is(.text-input, .num-input):disabled {
-    background-color: var(--off);
-    color: var(--off-ink);
-    opacity: 1;
-    -webkit-text-fill-color: currentColor;
-  }
-
   .num-input {
     text-align: center;
-  }
-
-  /*
-   * iOS Safari は日付欄をネイティブの見た目で描き、中身に合わせた幅と高さになって
-   * 隣の欄とそろわない (値も中央に寄る)。見た目を外して、ほかの欄と同じ箱にする
-   */
-  .text-input[type='date'] {
-    display: block;
-    height: var(--h-field);
-    min-width: 0;
-    line-height: var(--h-field);
-  }
-
-  /* iOS は値をこの内側の箱に描き、箱の高さが中身に合わせて縮むと上に寄る */
-  .text-input[type='date']::-webkit-date-and-time-value {
-    min-height: var(--h-field);
-    margin: 0;
-    line-height: var(--h-field);
-    text-align: left;
-  }
-
-  /* PC の Chrome が出す黒いカレンダーの絵を、ほかの絵 (--icon) の紺に近づける */
-  .text-input[type='date']::-webkit-calendar-picker-indicator {
-    filter: invert(37%) sepia(28%) saturate(1050%) hue-rotate(184deg);
-  }
-
-  .field {
-    display: grid;
-    gap: 4px;
-    min-width: 0;
-  }
-
-  .field-label {
-    color: var(--ink);
-    font-size: var(--fs-body);
   }
 
   /* ── 数字を打つ欄 (.cell) ── ショップの交換数など。中に NumInput を置く label。
@@ -837,10 +755,6 @@
   }
 
   /* ── 項目と値の行 ── */
-  .rows {
-    display: grid;
-  }
-
   .row {
     display: flex;
     align-items: center;
@@ -854,16 +768,6 @@
 
   .row:last-child {
     border-bottom: none;
-  }
-
-  .row .name {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: 6px;
-    min-width: 0;
-    overflow-wrap: anywhere;
-    line-height: 1.25;
   }
 
   /* 赤い印 (知らせがある) */
@@ -880,11 +784,6 @@
     border-radius: 3px;
     background: #fb4415;
     transform: rotate(45deg);
-  }
-
-  .btn .badge-dot {
-    top: -4px;
-    right: 0;
   }
 
   .list-row .badge-dot {

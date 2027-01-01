@@ -89,7 +89,7 @@ export default function App() {
         ))}
       </div>
 
-      <ToastView toast={toast} onDismiss={dismissToast} onUndo={undo} float />
+      <ToastView toast={toast} onDismiss={dismissToast} />
     </div>
   );
 }

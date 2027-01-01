@@ -12,7 +12,6 @@ interface NumInputProps {
   /** 0 のときは空欄で表示する */
   blankZero?: boolean;
   max?: number;
-  disabled?: boolean;
   onFocus?: () => void;
   onBlur?: () => void;
   /** 0 も数字で見せる欄を空のまま離れたときの戻し方。無ければ、打つ前の値を onChange で入れ直す */
@@ -41,7 +40,6 @@ export default function NumInput({
   ariaLabel,
   blankZero = true,
   max,
-  disabled,
   onFocus,
   onBlur,
   onRestore,
@@ -87,7 +85,6 @@ export default function NumInput({
       value={editing || shown === '' ? text : fmt(value)}
       placeholder={placeholder ?? (blankZero ? '0' : '')}
       aria-label={ariaLabel}
-      disabled={disabled}
       data-nav-order={navOrder}
       onKeyDown={(e) => {
         if (e.key === 'Enter' && !isImeKey(e.nativeEvent)) e.currentTarget.blur();

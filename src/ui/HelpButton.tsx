@@ -12,7 +12,7 @@ interface Props {
   children?: ReactNode;
 }
 
-/** 文の並びを、段落・箇条書き・小さな表にする */
+/** 文の並びを、段落と小さな表にする */
 export function Paragraphs({ text }: { text: HelpText }) {
   return text.map((t) => {
     if (typeof t === 'string') {
@@ -22,42 +22,28 @@ export function Paragraphs({ text }: { text: HelpText }) {
         </p>
       );
     }
-    if ('rows' in t) {
-      return (
-        <table key={t.columns.join()} className="help-table">
-          <thead>
-            <tr>
-              {t.columns.map((c) => (
-                <th key={c} scope="col">
-                  {c}
-                </th>
+    return (
+      <table key={t.columns.join()} className="help-table">
+        <thead>
+          <tr>
+            {t.columns.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {t.rows.map(([head, ...cells]) => (
+            <tr key={head}>
+              <th scope="row">{head}</th>
+              {cells.map((cell, i) => (
+                <td key={i}>{cell}</td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {t.rows.map(([head, ...cells]) => (
-              <tr key={head}>
-                <th scope="row">{head}</th>
-                {cells.map((cell, i) => (
-                  <td key={i}>{cell}</td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      );
-    }
-    return (
-      <div key={t.head} className="help-list">
-        <h3>{t.head}</h3>
-        <ul>
-          {t.list.map((item) => (
-            <li key={item}>
-              <Phrases text={item} />
-            </li>
           ))}
-        </ul>
-      </div>
+        </tbody>
+      </table>
     );
   });
 }

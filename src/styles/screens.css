@@ -455,10 +455,6 @@
     bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 72px);
   }
 
-  .toast-float .toast-undo {
-    padding-inline: 16px;
-  }
-
   @media (max-width: 359px) {
     .toast-float {
       inset-inline: 12px;

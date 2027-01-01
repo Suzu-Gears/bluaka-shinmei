@@ -170,17 +170,6 @@ describe('通信中に同期コードを変えたとき', () => {
     expect(d.sync.getSyncStatus()).toMatchObject({ phase: 'idle', key: C });
   });
 
-  it('再発行の返事を待つ間にやめたら、同期は始まらない', async () => {
-    const d = await synced();
-    const g = gate();
-    hold = () => g.wait;
-    const rotating = d.sync.rotateSyncKey();
-    d.sync.stopSync();
-    g.open();
-    await expect(rotating).rejects.toThrow('新しい同期コードは適用されていません');
-    expect(d.sync.getSyncStatus()).toMatchObject({ phase: 'off', key: '' });
-  });
-
   it('再発行できなかったら、元の同期コードで同期を続ける', async () => {
     const d = await synced();
     hold = (call) => (call.includes('/rotate') ? Promise.reject(new Error('通信できない')) : undefined);

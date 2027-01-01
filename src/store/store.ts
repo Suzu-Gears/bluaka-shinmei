@@ -263,7 +263,7 @@ export function undo(): void {
     const reg = { v: before ? before.v : BLANK[key], t };
     Object.assign(doc, { [key]: { ...doc[key], [id]: reg } });
   }
-  const toast = { id: Date.now(), message: undoText.done(entry.label), undo: false };
+  const toast = { id: Date.now(), message: undoText.done(entry.label) };
   setState({ ...state, doc, history: state.history.slice(0, -1), toast }, true);
 }
 
@@ -294,7 +294,7 @@ export function setLocal(patch: Partial<LocalState>): void {
 }
 
 export function showToast(message: string): void {
-  setState({ ...state, toast: { id: Date.now(), message, undo: false } }, false);
+  setState({ ...state, toast: { id: Date.now(), message } }, false);
 }
 
 export function dismissToast(id: number): void {

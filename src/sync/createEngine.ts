@@ -51,7 +51,7 @@ export interface SyncEngine {
   startSyncEngine(): void;
   /** ほかの端末の変更を今すぐ取り込む (自分で入れる値がそれに左右されるとき) */
   pullNow(): void;
-  startWithNewKey(invite?: string): Promise<string>;
+  startWithNewKey(): Promise<string>;
   joinWithKey(key: string): Promise<void>;
   rotateSyncKey(): Promise<string>;
   stopSync(): void;
@@ -101,14 +101,14 @@ export function createSyncEngine<D>(target: SyncTarget<D>): SyncEngine {
   /** 同期コードを作り直している間は同期しない (サーバーでは古い同期コードがもう使えないことがあるので) */
   let rotating = false;
 
-  /** 実行中・予約済みの同期を無かったことにし、新しい世代の番号を返す */
-  const dropCurrentSync = (): number => {
+  /** 実行中・予約済みの同期を無かったことにする */
+  const dropCurrentSync = (): void => {
     if (timer) clearTimeout(timer);
     timer = null;
     running = null;
     again = false;
     failures = 0;
-    return ++generation;
+    generation++;
   };
 
   /** 使う同期コードを変える。空ならこの端末での同期をやめる */
@@ -123,7 +123,7 @@ export function createSyncEngine<D>(target: SyncTarget<D>): SyncEngine {
     try {
       return target.normalize(JSON.parse(remote.text));
     } catch {
-      throw new SyncError(syncErrorText.badRemote, 0);
+      throw new SyncError(syncErrorText.badResponse(200), 0);
     }
   };
 
@@ -269,8 +269,8 @@ export function createSyncEngine<D>(target: SyncTarget<D>): SyncEngine {
       if (canSync()) void syncNow();
     },
     // 同期コードを発行して同期を始める (この端末のデータを送る)
-    startWithNewKey: async (invite) => {
-      const key = await requestNewKey(invite);
+    startWithNewKey: async () => {
+      const key = await requestNewKey();
       switchKey(key, 0);
       await syncNow();
       return key;
@@ -283,11 +283,10 @@ export function createSyncEngine<D>(target: SyncTarget<D>): SyncEngine {
     // 同期コードを新しくする。ほかの端末では新しい同期コードを入れ直す必要がある
     rotateSyncKey: async () => {
       const { key, lastSyncAt } = getSyncSettings();
-      const gen = dropCurrentSync();
+      dropCurrentSync();
       rotating = true;
       try {
         const next = await rotateKey(key);
-        if (gen !== generation) throw new SyncError(syncErrorText.settingsChanged, 0);
         switchKey(next, lastSyncAt);
         return next;
       } finally {

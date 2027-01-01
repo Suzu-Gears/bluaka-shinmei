@@ -14,8 +14,6 @@ interface SheetProps {
   children: ReactNode;
   /** 下端に固定するボタンなど */
   footer?: ReactNode;
-  /** 画面の高さいっぱいまで広げる */
-  tall?: boolean;
 }
 
 /**
@@ -32,7 +30,7 @@ const FOCUSABLE =
  * キーボードで使えるよう、開いたらフォーカスをウィンドウに移し、Tab はウィンドウの中だけを巡り、
  * 閉じたら開いたときのボタンに戻す。最初の入力欄にはフォーカスしない (スマホでキーボードが出てしまうので)
  */
-export default function Sheet({ open, title, onClose, children, footer, tall }: SheetProps) {
+export default function Sheet({ open, title, onClose, children, footer }: SheetProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const underKeyboard = useRef(false);
@@ -101,7 +99,7 @@ export default function Sheet({ open, title, onClose, children, footer, tall }: 
       />
       <div
         ref={panelRef}
-        className={`sheet${tall ? ' sheet-tall' : ''}`}
+        className="sheet"
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -115,7 +113,7 @@ export default function Sheet({ open, title, onClose, children, footer, tall }: 
             <Icon name="close" size={26} strokeWidth={2.4} />
           </button>
         </div>
-        {/* 操作の結果の置き場所 (中身は Toast.tsx)。読み上げの領域は、文が入る前から置いておく */}
+        {/* 操作の結果の置き場所 (中身は ToastView.tsx)。読み上げの領域は、文が入る前から置いておく */}
         <div className="sheet-note">
           <div className="sr-only" role="status" />
         </div>

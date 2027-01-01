@@ -28,8 +28,7 @@
 
   .app {
     min-height: 100dvh;
-    /* --ribbon-h: 操作の結果の帯が出ている間だけ Toast.tsx が入れる (帯の下に中身が隠れないように) */
-    padding-top: calc(var(--topbar-h) + var(--safe-top) + var(--ribbon-h, 0px));
+    padding-top: calc(var(--topbar-h) + var(--safe-top));
     padding-bottom: calc(var(--tabbar-h) + var(--safe-bottom) + 16px);
   }
 
@@ -160,14 +159,8 @@
     display: grid;
   }
 
-  .tab .badge-dot {
-    top: -2px;
-    right: -8px;
-  }
-
   /* 画面を移ったときのフォーカスを受けるだけなので、枠は出さない */
-  main:focus,
-  #stage-card:focus {
+  main:focus {
     outline: none;
   }
 
@@ -231,10 +224,9 @@
     }
   }
 
-  /* ── 操作の結果 ── 上のバーが下に伸びた帯 (高さは Toast.tsx の RIBBON_H と合わせる) */
+  /* ── 操作の結果 ── ふだんは画面の下に浮かせ (.toast-float)、ウィンドウの中では見出しの下の帯にする */
   .toast {
     position: fixed;
-    inset: calc(var(--topbar-h) + var(--safe-top)) 0 auto;
     z-index: 19;
     display: flex;
     align-items: center;
@@ -258,26 +250,10 @@
     -webkit-line-clamp: 2;
   }
 
-  .toast-undo {
-    flex: none;
-    height: 44px;
-    padding-inline: 14px;
-    color: var(--note-act);
-  }
-
-  .toast-undo:active {
-    opacity: 0.7;
-  }
-
-  .toast-undo:focus-visible {
-    outline-color: currentColor;
-    outline-offset: -5px;
-  }
-
   /* ── 保存できない知らせ ── 直るまで残すので、スクロールしても上のバーの下に付いてくる */
   .save-notice {
     position: sticky;
-    top: calc(var(--topbar-h) + var(--safe-top) + var(--ribbon-h, 0px));
+    top: calc(var(--topbar-h) + var(--safe-top));
     z-index: 18;
     flex-wrap: wrap;
     align-items: center;
