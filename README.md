@@ -111,7 +111,7 @@ python3 tools/build-fonts.py
 
 ### アイコン
 
-[`tools/icon.html`](tools/icon.html) がアプリのアイコンの元の絵です。大きさごとの撮り方は、ファイルの先頭に書いています。
+[`tools/icon.svg`](tools/icon.svg) がアプリのアイコンの元の絵です。大きさごとの撮り方は、[`tools/icon.html`](tools/icon.html) の先頭に書いています。
 [`tools/og-image.html`](tools/og-image.html) は、リンクを貼ったときに出る画像 (`public/og-image.png`) の元です。
 画面の中のアイコン (`src/assets/` の SVG) は、ゲームの絵に寄せて図形で描き起こしたものです。
 
