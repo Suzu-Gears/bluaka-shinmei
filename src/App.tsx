@@ -10,7 +10,8 @@ import ShopScreen from './screens/ShopScreen';
 import HardScreen from './screens/HardScreen';
 import CalcScreen from './screens/CalcScreen';
 import SaveNotice from './ui/SaveNotice';
-import SettingsSheet, { SettingsPage } from './sheets/SettingsSheet';
+import Settings from './sheets/Settings';
+import { openSettings } from './sheets/settings/settingsNav';
 
 const TABS: { id: Tab; label: string; icon: IconName }[] = [
   { id: 'shop', label: 'ショップ', icon: 'shop' },
@@ -25,7 +26,8 @@ export default function App() {
   const undoText = undoName ? `元に戻す: ${undoName}` : '元に戻す';
   const sync = syncEngine.useSyncStatus();
   const updateAvailable = useAppUpdate().available;
-  const [settings, setSettings] = useState<SettingsPage | null>(null);
+  /** 設定の、開いている項目のウィンドウ */
+  const [settingsItem, setSettingsItem] = useState<string | null>(null);
 
   useEffect(() => {
     appUpdater.start();
@@ -39,15 +41,17 @@ export default function App() {
 
   return (
     <div className="app">
+      {/* main より先に置く (開いている間、フォーカスの戻り先の main を設定の画面にするため) */}
+      <Settings item={settingsItem} onItem={setSettingsItem} />
       <header className="topbar">
         <h1 className="rec-title">神名文字</h1>
         <button className="icon-btn" onClick={undo} disabled={!undoName} aria-label={undoText} title={undoText}>
           <Icon name="undo" size={24} strokeWidth={2.4} />
         </button>
-        <SyncButton status={sync} onClick={() => setSettings('sync')} />
+        <SyncButton status={sync} onClick={() => setSettingsItem('sync')} />
         <button
           className="icon-btn badge-host"
-          onClick={() => setSettings('index')}
+          onClick={openSettings}
           aria-label={updateAvailable ? `設定 (${appUpdater.messages.badgeLabel})` : '設定'}
         >
           <Icon name="gear" size={24} />
@@ -86,7 +90,6 @@ export default function App() {
       </div>
 
       <ToastView toast={toast} onDismiss={dismissToast} onUndo={undo} float />
-      <SettingsSheet page={settings} onClose={() => setSettings(null)} />
     </div>
   );
 }

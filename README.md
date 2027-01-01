@@ -88,7 +88,7 @@ npm test
 | `src/sync/` | 同期 |
 | `src/update/` | アプリの更新 (pwa-app-update を呼ぶところ) |
 | `src/screens/` | タブごとの画面 |
-| `src/sheets/` | 設定のウィンドウ |
+| `src/sheets/` | 設定の画面と、項目ごとのウィンドウ |
 | `src/ui/` | 共通の部品 (数字の入力・ウィンドウ・知らせなど) |
 | `src/styles/` | 見た目。入口は [`src/App.css`](src/App.css)。色・寸法は [`tokens.css`](src/styles/tokens.css) の変数にまとめる |
 

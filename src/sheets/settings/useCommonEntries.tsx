@@ -4,52 +4,62 @@ import type { SyncEngine, SyncStatus } from '../../sync/createEngine';
 import { appUpdater } from '../../update/appUpdate';
 import { useAppUpdate } from '../../update/useAppUpdate';
 import type { SettingsEntry } from './SettingsPages';
+import RepairPage, { useCanRepair } from './RepairPage';
 import SyncPage, { PHASES } from './SyncPage';
-import UpdatePage, { useUpdateState } from './UpdatePage';
+import VersionPage from './VersionPage';
+import { useSettingsOpen } from './settingsNav';
 import { useTask } from './useTask';
 
 interface CommonEntries {
   sync: SettingsEntry;
-  update: SettingsEntry;
-  /** 同期コードを隠す。開き直したときに、見えたままにならないように */
-  hideKey: () => void;
+  version: SettingsEntry;
+  /** 困ったとき。要らないときは空 */
+  repair: SettingsEntry[];
 }
 
-/** どのアプリの設定にもある項目 (端末間の同期・アプリの更新) */
-export function useCommonEntries(engine: SyncEngine, open: boolean): CommonEntries {
+/** どのアプリの設定にもある項目 (同期・バージョン・困ったとき) */
+export function useCommonEntries(engine: SyncEngine, item: string | null): CommonEntries {
   const status = engine.useSyncStatus();
   // 通信中に閉じて開き直しても続きが分かるよう、項目のウィンドウではなくここで持つ
   const { busy, run } = useTask();
   const [keyShown, setKeyShown] = useState(false);
-  const updateState = useUpdateState();
-  const updateAvailable = useAppUpdate().available && appUpdater.isPwa;
+  const canRepair = useCanRepair();
+  const { available, offered } = useAppUpdate();
 
+  // 設定を開くたびに最新の情報にする (結果のメッセージは出さない)
+  const open = useSettingsOpen() || item !== null;
   useEffect(() => {
-    // 設定を開くたびに最新の情報にする (結果のメッセージは出さない)
     if (open && appUpdater.isPwa) void appUpdater.check();
-    if (!open) setKeyShown(false);
   }, [open]);
+
+  // 開き直したときに、同期コードが見えたままにならないように
+  useEffect(() => {
+    if (item === null) setKeyShown(false);
+  }, [item]);
 
   return {
     sync: {
       id: 'sync',
       icon: 'sync',
-      title: '端末間の同期',
+      title: '同期',
       sub: syncSummary(status),
       bad: PHASES[status.phase].bad,
       body: (
         <SyncPage engine={engine} status={status} busy={busy} run={run} keyShown={keyShown} onShowKey={setKeyShown} />
       ),
     },
-    update: {
-      id: 'update',
+    version: {
+      id: 'version',
       icon: 'farm',
-      title: appUpdater.messages.sectionTitle,
-      sub: updateState,
-      dot: updateAvailable,
-      body: <UpdatePage />,
+      title: 'バージョン',
+      sub: __APP_VERSION__,
+      // 更新があるときは上に知らせが出る。出ない通常のタブでだけ、ここに印を付ける
+      dot: available && !offered,
+      body: <VersionPage />,
     },
-    hideKey: () => setKeyShown(false),
+    repair: canRepair
+      ? [{ id: 'repair', icon: 'help', title: '困ったとき', sub: 'キャッシュクリア', body: <RepairPage /> }]
+      : [],
   };
 }
 

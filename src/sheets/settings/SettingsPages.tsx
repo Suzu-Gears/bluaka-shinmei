@@ -1,6 +1,11 @@
-import { ReactNode, useEffect, useState } from 'react';
+import { ReactNode, useEffect, useRef } from 'react';
+import { focusOr } from '../../ui/focus';
 import Icon, { IconName } from '../../ui/Icon';
+import { isImeKey } from '../../ui/ime';
 import Sheet from '../../ui/Sheet';
+import { topSheet } from '../../ui/sheetStack';
+import UpdateCard from './UpdateCard';
+import { closeSettings, useSettingsOpen } from './settingsNav';
 
 export interface SettingsEntry {
   id: string;
@@ -20,32 +25,65 @@ export interface SettingsEntry {
 
 interface Props {
   entries: SettingsEntry[];
-  /** 開く所 ('index' は目次)。null なら閉じている。目次を通さずに項目を開いたときは、× で設定ごと閉じる */
-  page: string | null;
-  onClose: () => void;
-  /** 項目のウィンドウを閉じたとき */
-  onLeave: () => void;
+  /** 開いている項目のウィンドウ。設定の画面を通さずに、上のバーなどからも開ける */
+  item: string | null;
+  onItem: (id: string | null) => void;
 }
 
-/** 設定の目次。選ぶと、その項目だけのウィンドウを重ねて開く */
-export default function SettingsPages({ entries, page, onClose, onLeave }: Props) {
-  const [picked, setPicked] = useState<string | null>(null);
-
-  const closePage = () => {
-    setPicked(null);
-    onLeave();
-    if (page !== 'index') onClose();
-  };
-
-  // 項目の中の操作で設定ごと閉じたときも、次は目次から開く
+/** 設定の画面と、選んだ項目のウィンドウ */
+export default function SettingsPages({ entries, item, onItem }: Props) {
+  const open = useSettingsOpen();
+  // 端末の「戻る」で画面を離れたら、開いていた項目も閉じる
+  const wasOpen = useRef(open);
   useEffect(() => {
-    if (page === null) setPicked(null);
-  }, [page]);
+    if (wasOpen.current && !open) onItem(null);
+    wasOpen.current = open;
+  }, [open, onItem]);
 
-  const current = entries.find((e) => e.body && e.id === (page === 'index' ? picked : page));
+  const current = entries.find((e) => e.body && e.id === item);
   return (
     <>
-      <Sheet open={page === 'index'} title="設定" onClose={onClose}>
+      {open && <SettingsScreen entries={entries} onItem={onItem} />}
+      {current && (
+        <Sheet key={current.id} open title={current.title} onClose={() => onItem(null)}>
+          {current.body}
+        </Sheet>
+      )}
+    </>
+  );
+}
+
+/** 設定の画面。元の画面は、位置と開いている所を残したまま、下で見えなくしておく (styles/settings.css) */
+function SettingsScreen({ entries, onItem }: Pick<Props, 'entries' | 'onItem'>) {
+  const title = useRef<HTMLHeadingElement>(null);
+
+  // 開いたら題にフォーカスし、閉じたら開く前の場所に戻す
+  useEffect(() => {
+    const opener = document.activeElement;
+    title.current?.focus({ preventScroll: true });
+    return () => focusOr(opener);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !topSheet() && !isImeKey(e)) closeSettings();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
+
+  return (
+    <>
+      <header className="topbar settings-bar">
+        <button className="back-btn" onClick={closeSettings} aria-label="戻る">
+          <Icon name="back" size={28} strokeWidth={2.15} />
+        </button>
+        <h1 ref={title} tabIndex={-1}>
+          設定
+        </h1>
+      </header>
+      <main className="settings-screen" tabIndex={-1}>
+        <UpdateCard />
         <div className="list">
           {entries.map((e) => {
             const className = `list-row${e.bad ? ' bad' : ''}`;
@@ -66,18 +104,13 @@ export default function SettingsPages({ entries, page, onClose, onLeave }: Props
                 {row}
               </a>
             ) : (
-              <button key={e.id} className={className} onClick={() => setPicked(e.id)}>
+              <button key={e.id} className={className} onClick={() => onItem(e.id)}>
                 {row}
               </button>
             );
           })}
         </div>
-      </Sheet>
-      {current && page !== null && (
-        <Sheet key={current.id} open title={current.title} onClose={closePage}>
-          {current.body}
-        </Sheet>
-      )}
+      </main>
     </>
   );
 }
